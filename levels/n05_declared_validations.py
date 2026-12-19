@@ -1,0 +1,74 @@
+from __future__ import annotations
+import os
+import sys
+import tempfile
+from contextlib import ExitStack
+
+from ._mk_common import scratch_directory, python_env, isolated_app_env, mkcfg
+from ._kl_common import test_env, junit_counts, test_outcome, pytest_success_summary
+from pathlib import Path
+from levelupdiag_core.commands import normalize_command, run_command
+
+
+def run(cfg, report):
+    validators = [v for v in cfg.get("validators", []) if v.get("enabled", True)
+                  and (not v.get("unified_only") or mkcfg(cfg).get("require_unified_episode"))
+                  and (not v.get("studio_only") or mkcfg(cfg).get("require_studio"))]
+    if not validators:
+        report.add("validators.declared.present", "PASS", "validation", "No validators are declared; the neutral frame correctly executed no guessed target command.", recommendation="Declare real public validators only if deeper target validation is required.")
+        return
+    target=Path(cfg["_target_root"]); execution=cfg.get("execution",{}); limit=execution.get("capture_limit_kb",256)
+    for v in validators:
+        vid=v.get("id") or "unnamed"
+        name=v.get("name") or vid
+        required=bool(v.get("required",False))
+        if v.get("mutates_target",False) and not execution.get("allow_target_mutation",False):
+            report.add(f"validator.{vid}.mutation_policy", "BLOCKED" if required else "WARN", "validation", f"Validator '{name}' is declared as target-mutating and mutation is disabled.")
+            continue
+        if v.get("network",False) and not execution.get("allow_network",False):
+            report.add(f"validator.{vid}.network_policy", "BLOCKED" if required else "WARN", "validation", f"Validator '{name}' requires network access and network-enabled validators are disabled.")
+            continue
+        cwd=(target / v.get("cwd", ".")).resolve(strict=False)
+        if not cwd.is_relative_to(target) or not cwd.is_dir():
+            report.add(f"validator.{vid}.cwd", "CONFIG_ERROR", "validation", f"Validator '{name}' has an invalid working directory.", evidence=str(cwd)); continue
+        command=v.get("command")
+        if not command:
+            report.add(f"validator.{vid}.command", "CONFIG_ERROR", "validation", f"Validator '{name}' has no command."); continue
+        if isinstance(command, list) and command[0] == "python":
+            command = [sys.executable, *command[1:]]
+        timeout=int(v.get("timeout_seconds",execution.get("default_timeout_seconds",120)))
+        try:
+            env = python_env(target)
+            for key, value in (v.get("env") or {}).items():
+                env[str(key)] = str(value)
+            with ExitStack() as stack:
+                if vid == "medikristal-pytest":
+                    scratch = Path(stack.enter_context(scratch_directory(target,"levelupdiag-klinik-tests-")))
+                    # These values take precedence over an operator's inherited runtime settings.
+                    env = test_env(cfg,scratch) if cfg.get("klinik") else isolated_app_env(target,scratch)
+                    xml=scratch/"application-junit.xml"
+                    command=[*command,"--junitxml="+str(xml),"--basetemp="+str(scratch/"pytest-temp")]
+                result=run_command(command,cwd=cwd,timeout_seconds=timeout,capture_limit_kb=limit,env=env,redact_output=cfg.get("redaction",{}).get("enabled",True))
+                if vid=="medikristal-pytest":
+                    if xml.is_file():
+                        result["junit_counts"]=junit_counts(xml)
+                    else:
+                        result["junit_counts"]=None
+        except (FileNotFoundError, PermissionError, OSError) as e:
+            report.add(f"validator.{vid}.executable", "BLOCKED" if required else "WARN", "validation", f"Validator '{name}' could not be launched.", evidence=f"{type(e).__name__}: {e}")
+            continue
+        if result["timed_out"]:
+            verdict="INFRA_ERROR"
+        elif result["exit_code"]==0:
+            verdict="PASS"
+            if vid=="medikristal-pytest":
+                counts=result.get("junit_counts")
+                result["pytest_summary"]=pytest_success_summary(result.get("stdout_tail",""))
+                verdict=test_outcome(counts,mkcfg(cfg)["expected_tests"],result.get("stdout_tail","")) if counts else "BLOCKED"
+                if "WinError 32" in result.get("stderr_tail","") or "WinError 32" in result.get("stdout_tail",""):
+                    report.add("klinik.tests.cleanup","WARN","validation","Windows temporary SQLite handle was still open at process exit; correct product test teardown.")
+        elif vid=="medikristal-pytest" and "No module named pytest" in result["stderr_tail"]:
+            verdict="BLOCKED"
+        else:
+            verdict="FAIL" if required else "WARN"
+        report.add(f"validator.{vid}.result", verdict, "validation", f"Validator '{name}' completed." if not result["timed_out"] else f"Validator '{name}' timed out.", evidence=result, recommendation=None if verdict=="PASS" else "Inspect the validator output and target-specific documentation.")

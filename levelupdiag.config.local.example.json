@@ -1,0 +1,14 @@
+{
+  "schema": "levelupdiag.config.v2",
+  "target_repo_root": "C:\\mycode\\Klinik\\Klinik",
+  "klinik": {
+    "reference_root": "C:\\mycode\\Klinik\\Data\\ReferenceData",
+    "pathos_root": "C:\\mycode\\Klinik\\Data",
+    "framework_root": "C:\\mycode\\Kristal\\Kristal-Framework",
+    "pack_root": "C:\\mycode\\Kristal\\Kristal-Integration-Pack",
+    "archive_root": "C:\\mycode\\Klinik-retrait-20261219-093534-212372\\dossiers\\Consolidation-2.9\\Archives\\MediKristal"
+  },
+  "execution": {
+    "max_parallel": 3
+  }
+}

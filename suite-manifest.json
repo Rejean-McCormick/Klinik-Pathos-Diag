@@ -1,0 +1,561 @@
+{
+  "format": "levelupdiag-klinik.manifest/1",
+  "suite_version": "1.4.2",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 166,
+      "sha256": "70cb6e47c0602594410c2caaacec66e024683624a76d5f88543623222c5c05ff"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1601,
+      "sha256": "0e5166c15adc7fb78adb40f3b8f16ccd3b28f2a454a5e1f19c7a86ce0faab311"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 993,
+      "sha256": "77edd47ce08ce508bae2ef074ddbf70a25452f54034fda18b75d20d56fb47815"
+    },
+    {
+      "path": ".smartignore",
+      "bytes": 351,
+      "sha256": "2ab2bf8dd749453bb334f2d876151f762f9599e786163a6f58c4ca14c4e98e21"
+    },
+    {
+      "path": "LevelUpDiag-Klinik.pyw",
+      "bytes": 89,
+      "sha256": "871a812bc9b453f3f90373adaf87e36ef84ee72e9461335afa07f200fd23446c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3071,
+      "sha256": "9cc6276043ab82758cb2fef74aeb51f03c5448c4c62709267d9ee2a7470a8d50"
+    },
+    {
+      "path": "RUN_LEVELUPDIAG.bat",
+      "bytes": 73,
+      "sha256": "727abe6ae1f76538ba5f42ee95f14851644444d276306a1035b97795ef99c86f"
+    },
+    {
+      "path": "RUN_LEVELUPDIAG.sh",
+      "bytes": 75,
+      "sha256": "fc10d1236d276113fbe677a9114800209a5c073e2d5a29373278da2e1da64e22"
+    },
+    {
+      "path": "RUN_LEVELUPDIAG_KLINIK.bat",
+      "bytes": 394,
+      "sha256": "9e556e0d189596ffb75b81698821e309ec258fc91cb78d201f1ca68afbbc29fa"
+    },
+    {
+      "path": "RUN_LEVELUPDIAG_KLINIK.sh",
+      "bytes": 212,
+      "sha256": "589d2a7fb741369d5c975ab3bc727404dd0411aa521787d2f1f06cfc8172e972"
+    },
+    {
+      "path": "RUN_LEVELUPDIAG_UI.bat",
+      "bytes": 228,
+      "sha256": "8111b9c8065eff7122fd5b4eddca153b0ae9da007e325d1d34cc467e579974c7"
+    },
+    {
+      "path": "SAMPLE_VALIDATION_MEDIKRISTAL_FINAL.md",
+      "bytes": 3006,
+      "sha256": "5aa10f4abf3a4c2268e34dd0100c0bce64cfb39c0e494e0f126985c645fa5732"
+    },
+    {
+      "path": "SUITE_VALIDATION.md",
+      "bytes": 2086,
+      "sha256": "623e597bd3616ab44d0f6f4cd374eaceecaef38e9e31e794279f734e325692de"
+    },
+    {
+      "path": "docs/ADAPTATION_GUIDE.md",
+      "bytes": 1084,
+      "sha256": "179ffba1354db4121755aaaf663b0b6906a38e68601fc5b58d0d5fa126e96e03"
+    },
+    {
+      "path": "docs/AI_ADAPTATION_CONTRACT.json",
+      "bytes": 1769,
+      "sha256": "fa4e2bab95deac32714c2224319f1cbbfc5fe911e661651575e1ec04d21e0ec1"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 1105,
+      "sha256": "fe67e5fb44f57024634585a64154e58a5a1459760b3caf78065dd4a4e82181dc"
+    },
+    {
+      "path": "docs/CODE_A_METTRE_A_JOUR_MULTILINGUE.md",
+      "bytes": 2257,
+      "sha256": "fab02993e5816ed9dfe7f282c46e4ebad4a69da5f90ae96d22962b08ae274411"
+    },
+    {
+      "path": "docs/CONFIG_REFERENCE.md",
+      "bytes": 1393,
+      "sha256": "586a4731e4d46533971ee29884421ef7eea39784dcddfc18f6f10b4e1b8bf963"
+    },
+    {
+      "path": "docs/FINAL_SYSTEM_VALIDATION_BOUNDARY.md",
+      "bytes": 4599,
+      "sha256": "4b695bfccfe4c1e46556db9b3812e5778a6b8caa16009b3563d369e766b336dd"
+    },
+    {
+      "path": "docs/HISTORICAL_SUITE_VALIDATION_1_3.md",
+      "bytes": 5270,
+      "sha256": "acc4861152febb58ec1c5e3d4b126192a0016a7c643f5d2ac4a976e04aaf5682"
+    },
+    {
+      "path": "docs/HISTORY_INDEX.md",
+      "bytes": 690,
+      "sha256": "0acebfdb8d0a6f27abf6225700518d731764d937589a6f94d89e9fcf64ee83dd"
+    },
+    {
+      "path": "docs/KLINIK_2_9_PROFILE.md",
+      "bytes": 2982,
+      "sha256": "40f4ccba107514b1d540ede2e2114ccee9f11df0fb0cbc8264d783810c129a2f"
+    },
+    {
+      "path": "docs/LEVEL_CONTRACT.md",
+      "bytes": 1355,
+      "sha256": "2eacb2740c3f5b680039bf2c8e385d64549f9596c9c455ba020d99f8b80d76f8"
+    },
+    {
+      "path": "docs/MEDIKRISTAL_2_2_PROFILE.md",
+      "bytes": 2460,
+      "sha256": "c6dd10bc329555271b9ea6b508b51a9f8d6d70f38808ab470a140a9ac5b733a9"
+    },
+    {
+      "path": "docs/MEDIKRISTAL_2_9_PROFILE.md",
+      "bytes": 2876,
+      "sha256": "f09bc13a78c2fc200b0d95f9527e0c716f5857412774eb7fad2f54dcba1aba78"
+    },
+    {
+      "path": "docs/MEDIKRISTAL_VALIDATION_MODEL.md",
+      "bytes": 2745,
+      "sha256": "ad1d4c3a96da3514ca768ed6b31b4a202bb7b6586554beb79a12875f361fe121"
+    },
+    {
+      "path": "docs/MULTILINGUE_ARCHITECTURE.md",
+      "bytes": 4840,
+      "sha256": "6235798f7f311bb7ca90a4d6bfade690ce0620a041e98771c7cf4112f24cffb1"
+    },
+    {
+      "path": "docs/PORTAGE_OBSERVATION.json",
+      "bytes": 2217,
+      "sha256": "9ae67912edaab1ba5e26f8d3f1563a7aaa61741eb915f5a9cc585cddd33142e3"
+    },
+    {
+      "path": "docs/RESULT_MODEL.md",
+      "bytes": 866,
+      "sha256": "88889c3ee567b5f8c36399e0c25204d796703c8158f8bce8858ba6facb2c9ded"
+    },
+    {
+      "path": "docs/SECURITY_MODEL.md",
+      "bytes": 808,
+      "sha256": "94d14cd38a5ff7f20cf40ee7e3a43b99c333418702ce5c6df604d181c148281f"
+    },
+    {
+      "path": "docs/status/2026-09-22.md",
+      "bytes": 4272,
+      "sha256": "78019c6d65432185e01bed57396a4490cba70bd243e4f0d66e4834bc3e95c72f"
+    },
+    {
+      "path": "levels/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "levels/_kl_common.py",
+      "bytes": 4357,
+      "sha256": "e2a61ec34ec10a79fa34222953dde9218d59ab8d890920b30bb83656ec3201fe"
+    },
+    {
+      "path": "levels/_mk_common.py",
+      "bytes": 5865,
+      "sha256": "ae6f374fd445ab81035475971c6b68a7a5b5bfc418c93a1b817179f2b975e482"
+    },
+    {
+      "path": "levels/kl12_source_integrity.py",
+      "bytes": 1646,
+      "sha256": "5cfea46342474e52e80a8e59b30854314bfd1ecef45af57f5b71e78d5e6ae239"
+    },
+    {
+      "path": "levels/kl15_runtime.py",
+      "bytes": 2172,
+      "sha256": "dd4f843ae1d8fd9e56e97ccfe6cf6a3e637fb1df23a376114553e40db6698d3d"
+    },
+    {
+      "path": "levels/kl36_konstellation.py",
+      "bytes": 1733,
+      "sha256": "e89a7c37381640b5082afab2972d789f4841ca0f546a6bbca901cd51102e6a47"
+    },
+    {
+      "path": "levels/kl46_reconciliation.py",
+      "bytes": 3166,
+      "sha256": "ff6443a045f8d34c094019ac2d43a58355788dc4c829d3007117cd851741488b"
+    },
+    {
+      "path": "levels/kl47_read_ports.py",
+      "bytes": 1826,
+      "sha256": "1bfde8667b99ecd6ced209fa4ff3d0a42e27101840b8ccfb64610828f44d20fc"
+    },
+    {
+      "path": "levels/kl90_archive.py",
+      "bytes": 4891,
+      "sha256": "88997a7e9364df0c0eef66cc37728ee83a13fe95c1c48066e017af7849ee1a48"
+    },
+    {
+      "path": "levels/mk10_identity_layout.py",
+      "bytes": 5388,
+      "sha256": "752b95f001083f579e61c682f76b90b0d14f02c11a3de021daeeab6988bf0faf"
+    },
+    {
+      "path": "levels/mk20_contract_traceability.py",
+      "bytes": 7453,
+      "sha256": "d5d99609a41f4861e2e352e6a098fd4d709533f0e3ebbc88ea336ebf5f2dd361"
+    },
+    {
+      "path": "levels/mk30_runtime_smoke.py",
+      "bytes": 3701,
+      "sha256": "46a928ecb671390297d2fec0197d520e04fa4d1f9c5c34d46e57f411f332b0b2"
+    },
+    {
+      "path": "levels/mk35_unified_episode.py",
+      "bytes": 3004,
+      "sha256": "2a8bee2ce1b31766e98f2e54bc736faa4d2b216bdf25bc8c5e0c1dd4ac301829"
+    },
+    {
+      "path": "levels/mk40_migrations.py",
+      "bytes": 2288,
+      "sha256": "4dc4791b9c0753804baf3fc86a1da56975a40b8d959b53b4d8bd323c6b2ee70f"
+    },
+    {
+      "path": "levels/mk45_corpus_bridges.py",
+      "bytes": 9990,
+      "sha256": "3132e0f07bf46d8de540f24fb91347972d392428e7799ec0a026978c4600fd94"
+    },
+    {
+      "path": "levels/mk50_packaging.py",
+      "bytes": 16285,
+      "sha256": "6b020d1907704bd88e65d6233565262da734be1ba122c02581b9018d91a64525"
+    },
+    {
+      "path": "levels/mk60_reproducibility.py",
+      "bytes": 3299,
+      "sha256": "627cbfb18a2a4179b9588bf20481653f697f1d0f89595bf4e601268cf761dc7f"
+    },
+    {
+      "path": "levels/mk70_claims.py",
+      "bytes": 9626,
+      "sha256": "b342a16fa51f2bf437fdc00648aac9e285fc890fd43c68e71dd1d6dd996cfac4"
+    },
+    {
+      "path": "levels/mk80_deploy.py",
+      "bytes": 3416,
+      "sha256": "655840ba0859b68a5f0b4ade78f88fb6551f11792649200ec481ed90547e931c"
+    },
+    {
+      "path": "levels/n00_diagnostic_integrity.py",
+      "bytes": 2066,
+      "sha256": "afba6e90638ac0130d29c5f14de412173818c704db3482e299e43fc903f8600b"
+    },
+    {
+      "path": "levels/n01_target_context.py",
+      "bytes": 2557,
+      "sha256": "13f170936530bea7d8da4091f722209914c1316e48c52df338340e06feaf3ca0"
+    },
+    {
+      "path": "levels/n02_repository_inventory.py",
+      "bytes": 2237,
+      "sha256": "b08685a674ec5fa647984470127a65b4c3caff84177a5f050257cd6cb7d0ae95"
+    },
+    {
+      "path": "levels/n03_repository_hygiene.py",
+      "bytes": 1965,
+      "sha256": "df66597f468c798f42e50270af823566bf92111d1533151a335c5b1c3ddadcf6"
+    },
+    {
+      "path": "levels/n04_tooling_discovery.py",
+      "bytes": 2428,
+      "sha256": "3cbaa8ec24d3502b06889ab31bbcf7695e3d930363aea8b6c94c9d02c739f10d"
+    },
+    {
+      "path": "levels/n05_declared_validations.py",
+      "bytes": 5096,
+      "sha256": "c97afb729d68f1608d4cff8f49c8dda2b22e90d47488d4a9af3cfb768f8e6040"
+    },
+    {
+      "path": "levels/n06_security_hygiene.py",
+      "bytes": 3115,
+      "sha256": "de50f8589c9fe8a3f7634aed4d165d7cb5a3f445aae4736c3c835f377307b6f3"
+    },
+    {
+      "path": "levelupdiag.config.json",
+      "bytes": 8746,
+      "sha256": "793d271118c8e2fb9c39e4cf92e92ed8f455c6f7f7b9cbd5717c1e03e8c7a797"
+    },
+    {
+      "path": "levelupdiag.config.local.example.json",
+      "bytes": 392,
+      "sha256": "a1e1f6665ef9468f96fe74357111ca86208f2f5de5dd6c3e51d2f2d5f15c32d4"
+    },
+    {
+      "path": "levelupdiag.py",
+      "bytes": 310,
+      "sha256": "f7de31f5ee50fdfd0f6fdef202dfc08ce8d54a2488c79c2e448fa7a365ccb11f"
+    },
+    {
+      "path": "levelupdiag_core/__init__.py",
+      "bytes": 134,
+      "sha256": "f12d51f36bb22e151d60974daf2bc65be12a74070d109143851ebdc18c6d2b71"
+    },
+    {
+      "path": "levelupdiag_core/cli.py",
+      "bytes": 4178,
+      "sha256": "a2283a353d33ef557d6f297b82e2ee2d8efc5a499065a9719715f1ebeae2dce0"
+    },
+    {
+      "path": "levelupdiag_core/commands.py",
+      "bytes": 2025,
+      "sha256": "aeafad0204924212ef702773aa28c46c36c6453b1f61f8ba6d873d462707d5d1"
+    },
+    {
+      "path": "levelupdiag_core/config.py",
+      "bytes": 2328,
+      "sha256": "26ef746d2f1b32e6b919c5a2e43908dd2fb36095928f7781ee2c994c4f3d0c15"
+    },
+    {
+      "path": "levelupdiag_core/manifest.py",
+      "bytes": 1735,
+      "sha256": "91fcb729d15750dca611881887e67c82f6d89a327ae79d0b0103a8c25ee228b8"
+    },
+    {
+      "path": "levelupdiag_core/report.py",
+      "bytes": 2162,
+      "sha256": "9c2a4709d812ce0d93bc771f5aceb9dc4b974e0a894d60e4ea960d4d2b86504e"
+    },
+    {
+      "path": "levelupdiag_core/runner.py",
+      "bytes": 12651,
+      "sha256": "53a7acb9006e8cba54ee211217d28731e7cd5cbe284c639300b416b9ec37a2fa"
+    },
+    {
+      "path": "levelupdiag_core/scanner.py",
+      "bytes": 971,
+      "sha256": "7c7fd051c8c5fa028f60e50c2ffb6632d5e37b9347cc588b77352cccc1814d6c"
+    },
+    {
+      "path": "levelupdiag_core/util.py",
+      "bytes": 2388,
+      "sha256": "841abbacb06ff6db176263b470b26f9809c1808e44b5c1029c65181e6d827ba3"
+    },
+    {
+      "path": "levelupdiag_core/vcs.py",
+      "bytes": 844,
+      "sha256": "2f69154ba6f41679db72abc649556c38971ba99ced750e5dc4d5c3076add3c88"
+    },
+    {
+      "path": "levelupdiag_core/verdicts.py",
+      "bytes": 1641,
+      "sha256": "9e27eb559a6b950e119b0c674fb96736037ce29b437bd74cf25037a4d5b2b061"
+    },
+    {
+      "path": "levelupdiag_core/worker.py",
+      "bytes": 1506,
+      "sha256": "edef2c2114a28a9588b4dcf33a4ef3f869e03f44415ac5b64e9f7f8eaf4db817"
+    },
+    {
+      "path": "levelupdiag_manifest.json",
+      "bytes": 13165,
+      "sha256": "68e3a048caaf78910a10ec15c14a9767071d388627b6ea0244fe601041d598e3"
+    },
+    {
+      "path": "levelupdiag_ui.py",
+      "bytes": 23951,
+      "sha256": "fc63e777f51c083ccd5142ab31ef2b2c92589e463007e7a7fa2c10bc3e94d126"
+    },
+    {
+      "path": "probes/konstellation.py",
+      "bytes": 2249,
+      "sha256": "fe5e72ab4e025634118be845d94a4424f02fa76760074df36b889d524469e456"
+    },
+    {
+      "path": "probes/read_ports.py",
+      "bytes": 2949,
+      "sha256": "1fc6d2244d060819e2542544c0161b39a46734c88df913c055288bb1dc0205ad"
+    },
+    {
+      "path": "probes/runtime_smoke.py",
+      "bytes": 2467,
+      "sha256": "c76196ba099816a47ade811060ebea233ce507af91e0c37f59176a55e0c6e767"
+    },
+    {
+      "path": "probes/unified_episode.py",
+      "bytes": 7495,
+      "sha256": "41336c4dbf622a3df8b90744c7c486ff21704225d2a90c041cc4a4385818e7f4"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 472,
+      "sha256": "c6cd0167d5d8aa6fbd4244cf34b4b6a3cf756812dcc2f3a99a86c34d3dde3923"
+    },
+    {
+      "path": "run_klinik_zip.py",
+      "bytes": 3092,
+      "sha256": "61b28ec9acb6d4a51ff6fbffdcb6595a18aa86f0bcfb1c601979005720911b29"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK10-result.json",
+      "bytes": 2744,
+      "sha256": "dca49f95f1c408ead1447dd78e204fd6ff37d08db35b6a54bc150bc0914a8a67"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK20-result.json",
+      "bytes": 2780,
+      "sha256": "57dcbc0977176ef55529c69a575d0a183ec0a3df7e303d8f9d6e4d1bf8097c19"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK30-result.json",
+      "bytes": 2341,
+      "sha256": "fab8aa393b3a4cd17352a3db27357a8b155ac4651582605d3fedf7ec683331e1"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK40-result.json",
+      "bytes": 3485,
+      "sha256": "6638ae1b53fccc7be0cfaf4bac6e90a891321b08066bef9b5f08e7e00b8d0b9b"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK50-result.json",
+      "bytes": 2299,
+      "sha256": "990c07d5aa8f352f4a7ced3bd19103114993a5046fc6ce145547a2291f50a5ea"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK60-result.json",
+      "bytes": 3724,
+      "sha256": "0aecc39858ee54d2c8f6226a21c3205daef0a45dbfb1ca847254cbbb92416d20"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK70-result.json",
+      "bytes": 3511,
+      "sha256": "ada6233e67f30db530ec89c0f3f32915e87fc85a7d199d63c3314750d4cac8d5"
+    },
+    {
+      "path": "sample-results/2026-09-22/MK80-result.json",
+      "bytes": 2397,
+      "sha256": "dc52d7518db6d3f0f4e0d477343138240ab6aee65cd7b69bfcbc2ebbc0f1eb71"
+    },
+    {
+      "path": "sample-results/2026-09-22/N05-result.json",
+      "bytes": 1815,
+      "sha256": "73d40cc81df67b37e74492995e696d7cbd365d2134a79e56335471039fdb3e7f"
+    },
+    {
+      "path": "sample-results/2026-09-22/software-summary.json",
+      "bytes": 2395,
+      "sha256": "8c913010f888ee822e161e1365d5201dfb4d756474cc215dda7a8489bf8190dd"
+    },
+    {
+      "path": "sample-results/2026-09-22/software-summary.txt",
+      "bytes": 553,
+      "sha256": "d96203c8a19abcdf2b7bfd830f0504a4b13e2c068221bcbc3fa290588ee179ee"
+    },
+    {
+      "path": "sample-results/README.md",
+      "bytes": 588,
+      "sha256": "c1e26333a3940a0fff37166bbdda45069ce698e81b378e9107f31907a488ea4e"
+    },
+    {
+      "path": "schemas/campaign-summary.schema.json",
+      "bytes": 745,
+      "sha256": "884280bd039b141e0bdbd8a3c41e192c9d545db9e2de332bbcd771461834547f"
+    },
+    {
+      "path": "schemas/report.schema.json",
+      "bytes": 778,
+      "sha256": "0c235324daf05b12f78f66c8c0d3e7e9c05a66481895e087afdd25027a9a7fa1"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_commands.py",
+      "bytes": 429,
+      "sha256": "ba49555964bcd88e52cd0d0732138eb489b25b777da4f0e3e349d66e2dda7647"
+    },
+    {
+      "path": "tests/test_corpus_bridges.py",
+      "bytes": 4068,
+      "sha256": "234149f94ff942dc6a354716657db4ba8b7a3b53285d225cd206c1f3339116d4"
+    },
+    {
+      "path": "tests/test_cross_owner_integrity.py",
+      "bytes": 4892,
+      "sha256": "23e3926ef535103e6833e387a2c90ff45279f5d504848c5609bcf63faaf9831d"
+    },
+    {
+      "path": "tests/test_klinik_port.py",
+      "bytes": 5155,
+      "sha256": "775eeb47c23e49b8fdc84e29f86d56f8379925833d8cefa087041d0b46ec72c2"
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "bytes": 404,
+      "sha256": "e7c16543a7efc9768881fe3350bed7e058cabd73a9b189d092bdd53f22284584"
+    },
+    {
+      "path": "tests/test_medikristal_profile.py",
+      "bytes": 1165,
+      "sha256": "bb8bbd6b928781c15668a7cb95e63e6a9d8c7dfd01f6c2a15f71ec0ca6ea08ef"
+    },
+    {
+      "path": "tests/test_pytest9_subtests.py",
+      "bytes": 1840,
+      "sha256": "9114981ad759facae30dd2e0c4477f54c23eac8bd844b38d5a7a16d9119537dc"
+    },
+    {
+      "path": "tests/test_qualification_291_diagnostic.py",
+      "bytes": 1951,
+      "sha256": "c7e880414f7b385a104474dab02f7b04f7a6cd3369e05d505e41b2247654cb24"
+    },
+    {
+      "path": "tests/test_runner_blocked_results.py",
+      "bytes": 739,
+      "sha256": "0ab12591606213c718be922839b80bba652760769ad94f30fa59619d5b3ef2ef"
+    },
+    {
+      "path": "tests/test_suite_manifest.py",
+      "bytes": 779,
+      "sha256": "dddda23b82fb2763d5d51571ee99929c7f46b09f14a064ed96b534ade314e2b5"
+    },
+    {
+      "path": "tests/test_ui_helpers.py",
+      "bytes": 1878,
+      "sha256": "7e9f8385b4dea732304cd57bc9dbe69b387c2daa8171007e33b9456c628db50c"
+    },
+    {
+      "path": "tests/test_unified_episode.py",
+      "bytes": 2329,
+      "sha256": "acb57907f7f9d285cfb86fe4d54b93120f9138d6350138b57921c1061f486316"
+    },
+    {
+      "path": "tests/test_verdicts.py",
+      "bytes": 595,
+      "sha256": "8e5a43984ccff536e8903097f6f8cf1334feb00935a812bc8e70043d9df201c7"
+    },
+    {
+      "path": "tests/test_zip_runner.py",
+      "bytes": 1021,
+      "sha256": "8c4cb31fec899720a9fcaa9e4b42b83f9040b6531fb262ee638e34e8d839a322"
+    },
+    {
+      "path": "tools/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/refresh_suite_manifest.py",
+      "bytes": 5041,
+      "sha256": "62cc51a2157ce45e031ddbd99aae35bdb374680626f94ec7e45f26fe11c03b59"
+    }
+  ]
+}

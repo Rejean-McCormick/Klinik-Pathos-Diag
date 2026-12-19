@@ -1,0 +1,20 @@
+[project]
+name = "levelupdiag-klinik"
+version = "1.4.2"
+description = "Target-specific LevelUpDiag validation suite for Klinik"
+requires-python = ">=3.10"
+dependencies = [
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[tool.levelupdiag]
+mode = "standalone-klinik-diagnostics-suite"
+
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["levelupdiag_core", "levelupdiag_core.*"]
+namespaces = false

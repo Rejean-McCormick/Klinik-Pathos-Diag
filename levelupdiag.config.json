@@ -1,0 +1,334 @@
+{
+  "schema": "levelupdiag.config.v2",
+  "target_repo_root": "C:\\mycode\\Klinik\\Klinik",
+  "control_dir": ".levelupdiag",
+  "execution": {
+    "max_parallel": 4,
+    "default_timeout_seconds": 180,
+    "fail_fast": false,
+    "capture_limit_kb": 256,
+    "protect_tracked_files": true,
+    "allow_target_mutation": false,
+    "allow_network": false
+  },
+  "scan": {
+    "exclude_dirs": [
+      ".git",
+      ".hg",
+      ".svn",
+      ".levelupdiag",
+      "levelupdiag",
+      "node_modules",
+      "vendor",
+      "dist",
+      "build",
+      "target",
+      ".venv",
+      "venv",
+      "__pycache__",
+      ".cache",
+      "coverage",
+      ".tox",
+      ".mypy_cache",
+      ".pytest_cache",
+      ".local"
+    ],
+    "max_files": 20000,
+    "max_file_bytes": 1048576,
+    "max_security_files": 6000,
+    "large_file_bytes": 10485760
+  },
+  "toolchain": {
+    "required": [
+      "python",
+      "node"
+    ],
+    "optional": [
+      "docker",
+      "git"
+    ]
+  },
+  "validators": [
+    {
+      "id": "medikristal-pytest",
+      "name": "Klinik application test suite",
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "../tests"
+      ],
+      "cwd": "backend",
+      "required": true,
+      "timeout_seconds": 1200,
+      "mutates_target": false,
+      "network": false,
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"
+      }
+    },
+    {
+      "id": "medikristal-frontend-js",
+      "name": "Klinik frontend JavaScript syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/app.js"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false
+    },
+    {
+      "id": "medikristal-episodes-js",
+      "name": "Klinik episodes.js syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/episodes.js"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false,
+      "unified_only": true
+    },
+    {
+      "id": "medikristal-intake-js",
+      "name": "Klinik intake.js syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/intake.js"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false,
+      "unified_only": true
+    },
+    {
+      "id": "medikristal-studio-js",
+      "name": "Studio JavaScript syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/studio.js"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false,
+      "studio_only": true
+    },
+    {
+      "id": "klinik-js-pathology-demo",
+      "name": "frontend/pathology-demo.js syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/pathology-demo.js"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false
+    },
+    {
+      "id": "klinik-js-pathos-workshop",
+      "name": "frontend/pathos-workshop.js syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/pathos-workshop.js"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false
+    },
+    {
+      "id": "klinik-js-konstellation-layout",
+      "name": "frontend/konstellation-layout.mjs syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/konstellation-layout.mjs"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false
+    },
+    {
+      "id": "klinik-js-kv-projection",
+      "name": "frontend/kv-projection.mjs syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/kv-projection.mjs"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false
+    },
+    {
+      "id": "klinik-js-kv-bridge",
+      "name": "frontend/kv-bridge.mjs syntax",
+      "command": [
+        "node",
+        "--check",
+        "frontend/kv-bridge.mjs"
+      ],
+      "cwd": ".",
+      "required": true,
+      "timeout_seconds": 120,
+      "mutates_target": false,
+      "network": false
+    }
+  ],
+  "security": {
+    "enabled": true,
+    "scan_untracked": false,
+    "additional_patterns": [],
+    "additional_excluded_globs": [
+      "source-snapshots.json"
+    ]
+  },
+  "redaction": {
+    "enabled": true,
+    "replacement": "<REDACTED>"
+  },
+  "medikristal": {
+    "expected_project_name": "medikristal",
+    "expected_version": "2.9.1rc1",
+    "expected_operations": 80,
+    "expected_schemas": 107,
+    "expected_examples": 12,
+    "expected_chapters": 33,
+    "expected_requirements": 32,
+    "expected_tests": 205,
+    "minimum_global_coverage_percent": 90,
+    "required_external_capability_states": {
+      "provider_network": [
+        "unavailable",
+        "not_configured"
+      ],
+      "fhir_partner": [
+        "unavailable",
+        "not_configured"
+      ],
+      "kristal_export": [
+        "unavailable",
+        "not_configured"
+      ]
+    },
+    "expected_v1_contract_version": "0.2.0",
+    "require_unified_episode": true,
+    "expected_intake_version": "1.5.0",
+    "require_studio": true,
+    "corpus_bridge_root": "corpus-bridges",
+    "expected_bridge_index_sha256": "09bebea04d8da9e192a1f03ec64da17e3a93900a557ac7ba9795330d3d9b90e0",
+    "expected_bridge_counts": {
+      "cim-11": [
+        74248,
+        73935,
+        42939
+      ],
+      "dpd": [
+        354638,
+        354638,
+        120922
+      ],
+      "hpo": [
+        307133,
+        311087,
+        33362
+      ],
+      "orphadata": [
+        8714,
+        233328,
+        13115
+      ],
+      "rxnorm": [
+        6226991,
+        553970,
+        82773
+      ]
+    },
+    "expected_episode_version": "2.4.0",
+    "expected_documentary_pass": 302,
+    "expected_projection_sha256": "50b189b17be7aca2c751b6520f80a66f9778f0b455f87e9719cb080d6991f953",
+    "expected_bridge_receipts": {
+      "cim-11": {
+        "commitment": "sha256:d06a93e44049d56945c6008ac6b4f35e17f547cc19834bfd2b68cf7738ac19c8",
+        "snapshot_sha256": "9e5652cbdffe58a875b8dfd2c5b1560e5251675db12c1a32d19e9347ba5abe5a"
+      },
+      "dpd": {
+        "commitment": "sha256:39cf904f17e4009a47ed0354f423f9e213a184c1932a90b4f2210bb600985a47",
+        "snapshot_sha256": "0fd7001f5dee058b8b9f59dd354f6696c575c51fad40b60bf80c0d04294ed5cd"
+      },
+      "hpo": {
+        "commitment": "sha256:e2c9b87e8ccab024ab74eaca7d2ae5eacd7a1bb0f44318568d53681491da6827",
+        "snapshot_sha256": "520c9d4171ff2a11df8aaaef3b6bdc0ddf54ba96823aaacffcaae4f03b9a3d7d"
+      },
+      "orphadata": {
+        "commitment": "sha256:827cdac038cefcba48c753fad1a4784aa7091cea1b3e45cc77ec299babbaeaba",
+        "snapshot_sha256": "514452354bbf6b9adde326c62b0258941ac6bcd54e7f1fd713bec9834f6ccb3f"
+      },
+      "rxnorm": {
+        "commitment": "sha256:640e7d7b1a7b905975b7dc71e8298ef1f75aeb216796368c48820e3fa673e367",
+        "snapshot_sha256": "e14e500f44bffe8d515c2d917d650e0c1fd358d0dc5fdf80bffced495df471bc"
+      }
+    },
+    "additional_frontend_assets": [
+      "intake.css",
+      "symptom-board.css",
+      "symptom-board.js",
+      "reported-symptoms.json",
+      "pathology-demo.html",
+      "pathology-demo.js",
+      "pathology-demo.css",
+      "pathology-synthetic.json",
+      "pathos-workshop.html",
+      "pathos-workshop.js",
+      "konstellation-layout.mjs",
+      "kv-projection.mjs",
+      "kv-bridge.mjs"
+    ]
+  },
+  "klinik": {
+    "reference_root": "C:\\mycode\\Klinik\\Data\\ReferenceData",
+    "pathos_root": "C:\\mycode\\Klinik\\Data",
+    "framework_root": "C:\\mycode\\Kristal\\Kristal-Framework",
+    "pack_root": "C:\\mycode\\Kristal\\Kristal-Integration-Pack",
+    "archive_root": "C:\\mycode\\Klinik-retrait-20261219-093534-212372\\dossiers\\Consolidation-2.9\\Archives\\MediKristal",
+    "index_relative": "MediKristal-Donnees/index-public/5cb776776b58b7ca56019862e4bbf10ffc9291acae1185c7b71c76904456e247.sqlite3",
+    "pinned_manifest_sha256": "2c9696451147f7b42ada5ae1cf4bf239feb14304f862ba37587efc268522a102",
+    "pinned_reconciliation_sha256": "5354843cf809869147df02d426c63f66eaf5b19f7778215827954eeb343f2878",
+    "pinned_fixture_receipt_sha256": "213ebf79f6a2bc518de68db8aeee55d9a513eb8378ce20d4678537e2b0b8a4a8",
+    "expected_sources": 56,
+    "expected_shared_sources": 6,
+    "expected_projection_occurrences": 1526958,
+    "source_snapshot_roots": [
+      "C:/Users/rejea/Downloads",
+      "C:/Users/rejea/Documents",
+      "C:/mycode/Kristal/MediKristal",
+      "C:/mycode/Klinik"
+    ]
+  }
+}
