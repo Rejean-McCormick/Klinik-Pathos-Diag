@@ -1,32 +1,28 @@
-# LevelUpDiag-Klinik 1.4.2
+# LevelUpDiag-Klinik 1.4.3
 
-Suite indépendante de qualification d'ingénierie de **Klinik 2.9.1rc1**, issue du snapshot LevelUpDiag-MediKristal 1.3.0 du 17 décembre 2026. Le moteur, les schemas de rapport, les niveaux historiques MK et les identifiants des constats sont conservés. Le produit Klinik garde le package Python technique `medikristal` et ses contrats historiques; ce portage ne change aucun de ces contrats.
-
-Cible exacte : le candidat consolidé situé dans `C:\mycode\Klinik\Consolidation-2.9\Klinik-2.9.1`. Le diagnostic demeure en dehors du dépôt audité. Voir [profil de qualification](docs/KLINIK_2_9_PROFILE.md), [configuration](docs/CONFIG_REFERENCE.md), [résultats](SUITE_VALIDATION.md) et [exigences d'évolution](docs/ADAPTATION_GUIDE.md).
+Suite indépendante de qualification d'ingénierie de **Klinik 2.9.1rc1** et des ports de lecture Pathos. Le diagnostic est installé dans `C:\mycode\Klinik\Klinik-Pathos-Diag`, à côté du dépôt audité `C:\mycode\Klinik\Klinik`. Les niveaux spécifiques actifs sont identifiés par KL. Les identifiants d'exigences MK-001 à MK-032 du contrat produit restent tels que spécifiés par le produit.
 
 ## Windows
 
-Installer le dossier `LevelUpDiag-Klinik` à côté de `Consolidation-2.9`, dans `C:\mycode\Klinik`. Réutiliser le Python 3.12 indépendant déjà installé avec Klinik, pas l'ancien venv MediKristal.
-
 ```powershell
-& "C:\mycode\Klinik\Consolidation-2.9\Runtime\Scripts\python.exe" -B "C:\mycode\Klinik\LevelUpDiag-Klinik-1.4.2\levelupdiag.py" --target "C:\mycode\Klinik\Consolidation-2.9\Klinik-2.9.1" run release --jobs 3
+cd C:\mycode\Klinik\Klinik-Pathos-Diag
+& "..\Runtime\Scripts\python.exe" -B .\levelupdiag.py --target ..\Klinik run baseline
+# Campagne complète, une fois les références locales et leurs preuves configurées :
+& "..\Runtime\Scripts\python.exe" -B .\levelupdiag.py --target ..\Klinik run release --jobs 3
 ```
 
-Double-clic sur `RUN_LEVELUPDIAG_UI.bat` pour l'interface Tkinter avec le runtime indépendant. Le diagnostic n'installe pas de dépendances, ne lance ni Docker ni service externe et ne télécharge pas de corpus. Pour la campagne complète, il faut Node.js, Git, les dépendances runtime verrouillées, pytest/httpx et pytest-cov/coverage. Un manque de dépendances n'est pas un PASS. Le script de commande livré dans la conversation peut installer explicitement l'outil de couverture sans changer les versions déjà installées.
-
-## Campagnes
+Double-clic sur RUN_LEVELUPDIAG_UI.bat pour l'interface. Aucun téléchargement, installation de dépendance, lancement de Docker ou service externe par la suite. L'interpréteur indépendant, Node.js, Git et les dépendances verrouillées doivent être présents. Les contrôles nécessitant des preuves externes sont BLOCKED si elles manquent.
 
 | Campagne | Portée |
 |---|---|
-| baseline | Intégrité du diagnostic, inventaire, sécurité, candidat exact et contrats |
-| software | 205 tests attendus, contrôles syntaxiques, runtime, épisode, migrations et Konstellation |
-| corpus | Ponts et reçus, rapprochement Pathos/56 sources et projection |
-| delivery | Logiciel, packaging (y compris wheel), provenance et déploiement statique |
-| archives | Vérification du journal de copie et des objets Git des dépôts imbriqués |
-| release / deep | Tous les niveaux et couverture logicielle minimale 90 % |
+| baseline | Intégrité du diagnostic, inventaire, sécurité, candidat et contrats |
+| software | Tests produit, syntaxe, runtime, épisode, migrations et Konstellation |
+| corpus | Ponts natifs et rapprochement Pathos / index et projection |
+| delivery | Logiciel, packaging, provenance et déploiement statique |
+| release / deep | Tous les niveaux actifs et couverture logicielle minimale 90 % |
 
-Les résultats sont stockés dans `.levelupdiag/runs/<run-id>` sous la cible; ce répertoire est exclu du manifeste applicatif. Pour une archive source, utiliser `run_klinik_zip.py`; sans références locales le corpus sera BLOCKED. Les versions enregistrées et l'inventaire attendu sont des hypothèses vérifiables; le diagnostic ne modifie pas le produit pour les faire passer.
+Les résultats sont écrits dans .levelupdiag/runs sous la cible. Pour une archive du candidat courant, utiliser run_klinik_zip.py. Les locateurs et nouveaux pins natifs sont expliqués dans [la configuration](docs/CONFIG_REFERENCE.md). Voir [profil](docs/KLINIK_2_9_PROFILE.md), [architecture](docs/ARCHITECTURE.md) et [validation](SUITE_VALIDATION.md).
 
-## Limites
+Pas d'autorisation clinique, réglementaire, de performances, de PostgreSQL réel ou de publication.
 
-Pas de qualification clinique, réglementaire, de performances, de PostgreSQL réel ou de partenaire. Les archives et le profil historique MediKristal sont conservés, mais leurs constats ne valent pas pour Klinik. Les preuves anciennes restent dans leurs fichiers datés. Ce diagnostic ne donne jamais l'autorisation de supprimer l'ancien projet.
+See [campaign results](docs/RESULT_MODEL.md) for the current pointer and compatibility view.

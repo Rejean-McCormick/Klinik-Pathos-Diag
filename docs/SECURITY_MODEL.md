@@ -2,7 +2,7 @@
 
 LevelUpDiag is diagnostic tooling, not a sandbox.
 
-This MediKristal-specific suite reduces risk by:
+This Klinik-specific suite reduces risk by:
 
 - not auto-executing discovered project commands;
 - using `shell=False`;

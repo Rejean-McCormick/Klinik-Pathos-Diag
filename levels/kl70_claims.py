@@ -2,7 +2,7 @@ from __future__ import annotations
 import json, os, re, sys, tempfile
 from pathlib import Path
 from ._kl_common import test_env, junit_counts, test_outcome, pytest_success_summary
-from ._mk_common import scratch_directory, copy_target_to_temp, isolated_app_env, mkcfg, python_env, read_json, run as run_cmd, target
+from ._app_common import scratch_directory, copy_target_to_temp, isolated_app_env, appcfg, python_env, read_json, run as run_cmd, target
 
 
 def _one(pattern,text):
@@ -14,7 +14,7 @@ def coverage_details(data):
     result=[]
     for path,item in data.get("files",{}).items():
         name=path.replace(chr(92),"/")
-        marker="medikristal/"
+        marker="klinik/"
         if marker not in name:
             continue
         summary=item["summary"]
@@ -24,7 +24,7 @@ def coverage_details(data):
     return sorted(result,key=lambda row:(-row["missing"],row["module"]))
 
 def run(cfg, report):
-    root=target(cfg); expected=mkcfg(cfg)
+    root=target(cfg); expected=appcfg(cfg)
     with scratch_directory(root,"levelupdiag-klinik-collect-") as td:
         env=test_env(cfg,Path(td)) if cfg.get("klinik") else isolated_app_env(root,Path(td))
         collected=run_cmd(root,[sys.executable,'-m','pytest','--collect-only','-q','-p','no:cacheprovider','../tests'],cwd=root/'backend',timeout=240,env=env)
@@ -38,7 +38,7 @@ def run(cfg, report):
         compact_counts=[int(m.group(1)) for m in compact if m]
         count=sum(compact_counts) if compact_counts else sum(1 for line in text.splitlines() if '::test_' in line)
     exp_tests=int(expected.get('expected_tests',73))
-    report.add('medikristal.evidence.test_collection','PASS' if collected['exit_code']==0 and count==exp_tests else 'FAIL','evidence',
+    report.add('klinik.evidence.test_collection','PASS' if collected['exit_code']==0 and count==exp_tests else 'FAIL','evidence',
                'Fresh pytest collection matches the declared application test count.' if collected['exit_code']==0 and count==exp_tests else 'Fresh pytest collection differs from the declared application test count.',
                evidence={'expected':exp_tests,'actual':count,'exit_code':collected['exit_code'],'tail':text[-1800:]})
 
@@ -74,7 +74,7 @@ def run(cfg, report):
         else:
             proof = read_json(root/'preuves-2.9/campaign-observation.json')
             claims.append(('2.9 campaign application tests', proof['pytest']['pass']))
-        report.add('medikristal.evidence.historical_baselines', 'WARN', 'evidence',
+        report.add('klinik.evidence.historical_baselines', 'WARN', 'evidence',
                    'APP_VALIDATION and IMPLEMENTATION contain dated historical figures; use the pinned Klinik profile and fresh runs for current claims.')
     for label,src,pat in patterns:
         val=_one(pat,src)
@@ -83,28 +83,28 @@ def run(cfg, report):
     for label,val in claims:
         if 'tests' in label and count is not None and val!=count: mismatches.append({'claim':label,'documented':val,'fresh':count})
         if 'documentary' in label and fresh_doc.get('pass') is not None and val!=fresh_doc.get('pass'): mismatches.append({'claim':label,'documented':val,'fresh':fresh_doc.get('pass')})
-    report.add('medikristal.evidence.documented_counts_consistent','BLOCKED' if not fresh_doc else 'FAIL' if mismatches else 'PASS','evidence',
+    report.add('klinik.evidence.documented_counts_consistent','BLOCKED' if not fresh_doc else 'FAIL' if mismatches else 'PASS','evidence',
                'Documented validation counts are internally consistent with fresh/current evidence.' if not mismatches else 'One or more delivery documents contain stale validation counts.',
                evidence={'claims':claims,'checked_in_validation_report':current,'fresh_validation_report':fresh_doc,'mismatches':mismatches},
                recommendation='Update validation prose only after regenerating and rerunning the corresponding evidence.' if mismatches else None)
 
-    # Re-measure code coverage with the same pytest-cov surface documented by MediKristal,
+    # Re-measure code coverage with the same pytest-cov surface documented by Klinik,
     # while writing the JSON report outside the target repository.
-    with scratch_directory(root,'levelupdiag-mk-cov-') as td:
+    with scratch_directory(root,'levelupdiag-kl-cov-') as td:
         covjson=Path(td)/'coverage.json'
         cenv = test_env(cfg,Path(td)) if cfg.get('klinik') else isolated_app_env(root, Path(td))
         cenv['COVERAGE_FILE'] = str(Path(td) / '.coverage')
         xml=Path(td)/'coverage-junit.xml'
-        cov=run_cmd(root,[sys.executable,'-m','pytest','-p','pytest_cov','--cov=medikristal',f'--cov-report=json:{covjson}','-q','-p','no:cacheprovider','../tests',f'--junitxml={xml}',f'--basetemp={Path(td)/"pytest-temp"}'],cwd=root/'backend',timeout=1100,env=cenv)
+        cov=run_cmd(root,[sys.executable,'-m','pytest','-p','pytest_cov','--cov=klinik',f'--cov-report=json:{covjson}','-q','-p','no:cacheprovider','../tests',f'--junitxml={xml}',f'--basetemp={Path(td)/"pytest-temp"}'],cwd=root/'backend',timeout=1100,env=cenv)
         if cov['exit_code']!=0 or cov['timed_out'] or not covjson.is_file():
             output=((cov.get('stdout_tail') or '')+(cov.get('stderr_tail') or '')).lower()
             blocked=any(marker in output for marker in ('unrecognized arguments', 'no module named pytest_cov', 'error importing plugin'))
-            report.add('medikristal.evidence.coverage_remeasure','BLOCKED' if blocked else 'FAIL','evidence','Coverage could not be independently remeasured in this environment.',evidence=cov,recommendation='Install pytest-cov/coverage.py and the locked MediKristal test dependencies to qualify the documented coverage claim.')
+            report.add('klinik.evidence.coverage_remeasure','BLOCKED' if blocked else 'FAIL','evidence','Coverage could not be independently remeasured in this environment.',evidence=cov,recommendation='Install pytest-cov/coverage.py and the locked Klinik test dependencies to qualify the documented coverage claim.')
         elif not xml.is_file() or test_outcome(junit_counts(xml),exp_tests,cov.get("stdout_tail",""))!="PASS":
-            report.add('medikristal.evidence.coverage_remeasure','BLOCKED','evidence','Coverage run did not execute every pinned test without skips/errors.',evidence={'junit_counts':junit_counts(xml) if xml.is_file() else None,'pytest_summary':pytest_success_summary(cov.get('stdout_tail',''))})
+            report.add('klinik.evidence.coverage_remeasure','BLOCKED','evidence','Coverage run did not execute every pinned test without skips/errors.',evidence={'junit_counts':junit_counts(xml) if xml.is_file() else None,'pytest_summary':pytest_success_summary(cov.get('stdout_tail',''))})
         else:
             data=json.loads(covjson.read_text(encoding='utf-8')); pct=float(data['totals']['percent_covered']); rounded=round(pct)
-            api_file=next((v for k,v in data.get('files',{}).items() if k.replace('\\','/').endswith('medikristal/api.py')),None)
+            api_file=next((v for k,v in data.get('files',{}).items() if k.replace('\\','/').endswith('klinik/api.py')),None)
             api_pct=float(api_file['summary']['percent_covered']) if api_file else None
             documented=_one(r'couverture globale\s+(\d+)\s*%',app)
             documented_api=_one(r'API\s+(\d+)\s*%',app)
@@ -113,7 +113,7 @@ def run(cfg, report):
             min_pct=float(expected.get('minimum_global_coverage_percent',90))
             coverage_mismatch=(documented is not None and documented!=rounded) or (documented_api is not None and api_pct is not None and documented_api!=round(api_pct))
             verdict='FAIL' if pct<min_pct or coverage_mismatch else 'PASS'
-            report.add('medikristal.evidence.coverage_remeasure',verdict,'evidence',
+            report.add('klinik.evidence.coverage_remeasure',verdict,'evidence',
                        'Coverage was independently remeasured and matches documented rounded values/minimum.' if verdict=='PASS' else 'Fresh coverage differs from the documented value or required minimum.',
                        evidence={'global_percent':pct,'global_rounded':rounded,'api_percent':api_pct,'api_rounded':round(api_pct) if api_pct is not None else None,'documented_global':documented,'documented_api':documented_api,'minimum':min_pct, 'junit_counts':junit_counts(xml), 'pytest_summary':pytest_success_summary(cov.get('stdout_tail','')), 'coverage_by_module': coverage_details(data)})
             report.metrics.update({'tests_collected':count,'coverage_percent':round(pct,2),'api_coverage_percent':round(api_pct,2) if api_pct is not None else None})

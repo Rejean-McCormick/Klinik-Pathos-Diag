@@ -5,10 +5,10 @@ from pathlib import Path
 def main():
     root=Path(sys.argv[1]);sys.path.insert(0,str(root/"backend"))
     try:
-        from medikristal.episode_rules import combined_package, assessment
-        from medikristal.episode_constellation import project_constellation
-        from medikristal.pathology_overlay import project_compiled
-        from medikristal.pathology_reference import load_reference
+        from klinik.episode_rules import combined_package, assessment
+        from klinik.episode_constellation import project_constellation
+        from klinik.pathology_overlay import project_compiled
+        from klinik.pathology_reference import load_reference
     except ModuleNotFoundError as exc:
         print(json.dumps({"missing_module":exc.name}));return 3
     if not __debug__:return 1

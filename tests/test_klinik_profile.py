@@ -3,16 +3,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from levels._mk_common import operation_map, parse_pinned_requirements
+from levels._app_common import operation_map, parse_pinned_requirements
 from levelupdiag_core.manifest import load_manifest, resolve_selection
 
 ROOT=Path(__file__).resolve().parents[1]
 
-class MediKristalProfileTests(unittest.TestCase):
+class KlinikProfileTests(unittest.TestCase):
     def test_release_campaign_contains_all_specific_levels(self):
         manifest=load_manifest(ROOT)
         ids={x['id'] for x in resolve_selection(manifest,'release')}
-        for lid in ('MK10','MK20','MK30','MK35','MK40','MK45','MK50','MK60','MK70','MK80'):
+        for lid in ('KL10','KL20','KL30','KL35','KL40','KL45','KL50','KL60','KL70','KL80'):
             self.assertIn(lid,ids)
 
     def test_operation_map_ignores_non_operation_keys(self):

@@ -4,16 +4,16 @@ from pathlib import Path
 
 root=Path(sys.argv[1]).resolve()
 sys.path.insert(0,str(root/'backend'))
-os.environ.setdefault('MEDIKRISTAL_ENV','test')
-os.environ.setdefault('MEDIKRISTAL_ALLOW_TEST_TOKEN','1')
-os.environ.setdefault('MEDIKRISTAL_AUTH_SECRET','x'*64)
-os.environ.setdefault('MEDIKRISTAL_CONTRACT_DIR',str(root/'contracts'))
-os.environ.setdefault('MEDIKRISTAL_FRONTEND_DIR',str(root/'frontend'))
-os.environ.setdefault('MEDIKRISTAL_AUTO_CREATE_SCHEMA','1')
+os.environ.setdefault('KLINIK_ENV','test')
+os.environ.setdefault('KLINIK_ALLOW_TEST_TOKEN','1')
+os.environ.setdefault('KLINIK_AUTH_SECRET','x'*64)
+os.environ.setdefault('KLINIK_CONTRACT_DIR',str(root/'contracts'))
+os.environ.setdefault('KLINIK_FRONTEND_DIR',str(root/'frontend'))
+os.environ.setdefault('KLINIK_AUTO_CREATE_SCHEMA','1')
 
 from fastapi.testclient import TestClient
-from medikristal.app import app
-from medikristal.db import engine
+from klinik.app import app
+from klinik.db import engine
 
 out={'checks':{},'details':{}}
 with TestClient(app) as client:

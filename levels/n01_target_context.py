@@ -10,7 +10,7 @@ def run(cfg, report):
     report.add("target.root.exists", "PASS" if target.is_dir() else "CONFIG_ERROR", "target", "Target repository root is available.", path=str(target))
     if tool.parent.resolve() == target.resolve():
         report.add("target.layout.copy_in", "PASS", "target", "LevelUpDiag is installed directly under the target repository root.")
-    elif cfg.get("medikristal") is not None:
+    elif cfg.get("application") is not None:
         report.add("target.layout.standalone", "PASS", "target", "Standalone LevelUpDiag-Klinik suite is diagnosing an explicitly selected target.", evidence={"tool_root":str(tool),"target_root":str(target)})
     else:
         report.add("target.layout.copy_in", "WARN", "target", "LevelUpDiag is diagnosing an explicitly selected target rather than its parent repository.", evidence={"tool_root":str(tool),"target_root":str(target)})

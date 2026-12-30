@@ -11,8 +11,8 @@
     "Use stable finding IDs and bounded/redacted evidence.",
     "Treat documented counts and generated evidence as claims to remeasure, not as authorities about themselves.",
     "Block all executable target checks when the exact pinned source integrity gate fails.",
-    "Local overrides may change locators only, not pins, thresholds or required gates.",
-    "Preserve technical medikristal identifiers and MK level IDs; never rewrite old evidence."
+    "Local overrides may change locators and fill independently verified native pins when unset; thresholds and required gates remain fixed.",
+    "Use current Klinik technical identifiers and KL level IDs; product contract requirement IDs are unchanged."
   ],
   "profile": {
     "target": "Klinik",
@@ -23,26 +23,24 @@
       "delivery",
       "release",
       "deep",
-      "corpus",
-      "archives"
+      "corpus"
     ],
     "specific_levels": [
-      "MK10",
-      "MK20",
-      "MK30",
-      "MK35",
-      "MK40",
-      "MK45",
-      "MK50",
-      "MK60",
-      "MK70",
-      "MK80",
+      "KL10",
+      "KL20",
+      "KL30",
+      "KL35",
+      "KL40",
+      "KL45",
+      "KL50",
+      "KL60",
+      "KL70",
+      "KL80",
       "KL12",
       "KL15",
       "KL36",
       "KL46",
-      "KL47",
-      "KL90"
+      "KL47"
     ],
     "expected_v1_contract_version": "0.2.0",
     "expected_episode_version": "2.4.0",

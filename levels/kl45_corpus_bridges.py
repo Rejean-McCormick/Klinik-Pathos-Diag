@@ -1,4 +1,4 @@
-"""Read-only evidence reconciliation for the MediKristal 2.9 corpus bridge.
+"""Read-only evidence reconciliation for the Klinik 2.9 corpus bridge.
 
 This verifies local artifacts against recorded receipts; it is not a fresh
 authoring/qualification run, clinical validation, or a signature attestation.
@@ -7,14 +7,14 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from ._mk_common import mkcfg, read_json, sha256, target
+from ._app_common import appcfg, read_json, sha256, target
 
 FILES = {
     "identity-registry.json", "semantic-graph.json", "dictionary-catalog.json",
     "external-crosswalk.json", "source-identities.json", "source-record-sets.json",
 }
 HEX = re.compile(r"^[a-f0-9]{64}$")
-FORMAT = "medikristal.corpus-bridge/1"
+FORMAT = "klinik.corpus-bridge/1"
 
 
 def checked_path(root: Path, rel: str) -> Path:
@@ -100,16 +100,16 @@ def audit(root: Path, expected: dict):
             for name, digest in r["files"].items():
                 if not digest_matches(root, "prepared/" + source + "/" + name, digest):
                     raise ValueError("Prepared artifact hash mismatch: " + source)
-                if not digest_matches(root, ws + "/canon/domain/medikristal/" + name, digest):
+                if not digest_matches(root, ws + "/canon/domain/klinik/" + name, digest):
                     raise ValueError("Canon artifact hash mismatch: " + source)
             for rel, key in (("build/v9/state-snapshot.json", "snapshot_sha256"),
                              ("build/v9/build-receipt.json", "build_receipt_sha256"),
-                             ("derived/medikristal/qualification.json", "qualification_sha256")):
+                             ("derived/klinik/qualification.json", "qualification_sha256")):
                 if not digest_matches(root, ws + "/" + rel, r[key]):
                     raise ValueError("Native proof hash mismatch: " + source)
-            q = read_json(checked_path(root, ws + "/derived/medikristal/qualification.json"))
+            q = read_json(checked_path(root, ws + "/derived/klinik/qualification.json"))
             state = read_json(checked_path(root, ws + "/build/v9/state-snapshot.json"))
-            sets = read_json(checked_path(root, ws + "/canon/domain/medikristal/source-record-sets.json"))
+            sets = read_json(checked_path(root, ws + "/canon/domain/klinik/source-record-sets.json"))
             if (q["valid"] is not True or q["reference_coverage_match"] is not True or
                     q["read_only"] is not True or q["framework_version"] != "11.0.0-draft.4" or
                     q["namespace_id"] != p["namespace_id"] or
@@ -147,17 +147,20 @@ def audit(root: Path, expected: dict):
 
 
 def run(cfg, report):
-    expected = mkcfg(cfg)
+    expected = appcfg(cfg)
     if not expected.get("expected_bridge_counts"):
-        report.add("medikristal.corpus.receipts", "SKIP", "evidence", "No corpus bridge profile configured.")
+        report.add("klinik.corpus.receipts", "SKIP", "evidence", "No corpus bridge profile configured.")
+        return
+    if not expected.get("expected_bridge_receipts"):
+        report.add("klinik.corpus.receipts", "BLOCKED", "evidence", "Independent current-namespace bridge receipt pins are required.")
         return
     relative = Path(expected.get("corpus_bridge_root", ".local/corpus-bridges"))
     from ._kl_common import layout
     base = layout(cfg)["reference"] if cfg.get("klinik") else target(cfg).resolve()
     root = (base / relative).resolve()
     if relative.is_absolute() or not root.is_relative_to(base):
-        report.add("medikristal.corpus.receipts", "CONFIG_ERROR", "evidence", "Bridge directory must be under the configured reference root.")
+        report.add("klinik.corpus.receipts", "CONFIG_ERROR", "evidence", "Bridge directory must be under the configured reference root.")
         return
     verdict, evidence = audit(root, expected)
-    report.add("medikristal.corpus.receipts", verdict, "evidence",
+    report.add("klinik.corpus.receipts", verdict, "evidence",
                "Local native bridge receipt reconciliation; not clinical qualification.", evidence=evidence)

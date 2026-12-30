@@ -1,12 +1,12 @@
-# MediKristal-LevelUpDiag- — architecture multilingue
+# Klinik-LevelUpDiag- — architecture multilingue
 
-**Guide de développement — système cible achevé.** Ce document spécifie le fonctionnement de ce dépôt, indépendamment du niveau d’implémentation actuel. Le registre [CODE_A_METTRE_A_JOUR_MULTILINGUE.md](CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sépare les travaux et vérifications; les preuves et contrats historiques restent valides dans leur périmètre. Référence inter-dépôts : kOA Digital Ecosystem, `docs/2-Technical-Reference/40-integration/multilingual/ARCHITECTURE_MULTILINGUE_REFERENCE.md`.
+**Guide de développement — système cible achevé.** Ce document spécifie le fonctionnement de ce dépôt, indépendamment du niveau d’implémentation actuel. Le registre [CODE_A_METTRE_A_JOUR_MULTILINGUE.md](CODE_A_METTRE_A_JOUR_MULTILINGUE.md) sépare les travaux et vérifications; la validité des preuves dépend de leur périmètre et de leur génération. Référence inter-dépôts : kOA Digital Ecosystem, `docs/2-Technical-Reference/40-integration/multilingual/ARCHITECTURE_MULTILINGUE_REFERENCE.md`.
 
 ## Rôle et frontières
 
-**Diagnostic et preuves.** Observe les capacités linguistiques de MediKristal et contrats (pas de validation clinique) avec des preuves épinglées. Localise l’interface et les rapports sans changer codes de test, verdicts, niveaux de sécurité ou données source. Ne se substitue ni à diK, ni aux propriétaires des contrats, ni aux gates de release.
+**Diagnostic et preuves.** Observe les capacités linguistiques de Klinik et contrats (pas de validation clinique) avec des preuves épinglées. Localise l’interface et les rapports sans changer codes de test, verdicts, niveaux de sécurité ou données source. Ne se substitue ni à diK, ni aux propriétaires des contrats, ni aux gates de release.
 
-Interfaces et partenaires : MediKristal et contrats (pas de validation clinique). Ces liens sont logiques; aucun couplage réseau ou appel direct à tous les systèmes n’est imposé. Les contrats propriétaires, épinglés et adaptés explicitement, régissent les échanges.
+Interfaces et partenaires : Klinik et contrats (pas de validation clinique). Ces liens sont logiques; aucun couplage réseau ou appel direct à tous les systèmes n’est imposé. Les contrats propriétaires, épinglés et adaptés explicitement, régissent les échanges.
 
 ## Contrat multilingue commun
 

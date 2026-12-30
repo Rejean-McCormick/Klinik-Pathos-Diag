@@ -15,12 +15,12 @@ class ZipRunnerTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 safe_extract(archive,Path(td)/'out')
 
-    def test_finds_single_medikristal_root(self):
+    def test_finds_single_klinik_root(self):
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td)/'wrapper'/'MediKristal'
+            root=Path(td)/'wrapper'/'Klinik'
             (root/'backend').mkdir(parents=True)
             (root/'contracts').mkdir()
-            (root/'backend/pyproject.toml').write_text('[project]\nname="medikristal"\n',encoding='utf-8')
+            (root/'backend/pyproject.toml').write_text('[project]\nname="klinik"\n',encoding='utf-8')
             (root/'contracts/openapi.json').write_text('{}',encoding='utf-8')
             self.assertEqual(find_target(Path(td)),root)
 

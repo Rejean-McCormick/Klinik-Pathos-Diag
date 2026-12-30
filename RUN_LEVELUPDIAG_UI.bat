@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "PY=%~dp0..\Consolidation-2.9\Runtime\Scripts\pythonw.exe"
+set "PY=%~dp0..\Runtime\Scripts\pythonw.exe"
 if not exist "%PY%" (
  echo Runtime Pythonw Klinik introuvable: %PY%
  exit /b 2

@@ -2,7 +2,7 @@
 import importlib.metadata as md
 import sys
 from pathlib import Path
-from ._mk_common import parse_pinned_requirements,target,run as run_cmd
+from ._app_common import parse_pinned_requirements,target,run as run_cmd
 
 def run(cfg,report):
     wrong=[]; absent=[]
@@ -24,11 +24,10 @@ def run(cfg,report):
         "Installed direct lock and required application test dependencies.",
         evidence={"different_versions":wrong,"missing":absent})
     path=str(Path(sys.executable).resolve())
-    old=any("medikristal" in str(x).lower() for x in (sys.executable,sys.prefix,sys.base_prefix))
     ver=sys.version_info >= (3,12)
-    standalone=sys.prefix!=sys.base_prefix and not old and ver
+    standalone=sys.prefix!=sys.base_prefix and ver
     report.add("klinik.runtime.independent","PASS" if standalone else "BLOCKED","environment",
-        "Use the independent Klinik Python 3.12+ virtual environment; do not reuse the old MediKristal venv.",
+        "Use the independent Klinik Python 3.12+ virtual environment.",
         evidence={"executable":path,"prefix":sys.prefix,"base_prefix":sys.base_prefix,"python":sys.version.split()[0]})
 
     result=run_cmd(target(cfg),[sys.executable,"-m","pip","check"],timeout=60)

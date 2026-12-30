@@ -2,7 +2,7 @@
 import tempfile,sys
 from pathlib import Path
 from ._kl_common import layout
-from ._mk_common import scratch_directory, run as run_cmd, target, read_json, sha256
+from ._app_common import scratch_directory, run as run_cmd, target, read_json, sha256
 
 def run(cfg,report):
     loc=layout(cfg); root=target(cfg); profile=cfg["klinik"]

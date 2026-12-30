@@ -5,7 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from ._mk_common import scratch_directory, isolated_app_env, mkcfg, run as run_cmd, target, tool
+from ._app_common import scratch_directory, isolated_app_env, appcfg, run as run_cmd, target, tool
 
 
 REQUIRED_CHECKS = {
@@ -37,19 +37,19 @@ def classify(result: dict) -> tuple[str, dict]:
 
 
 def run(cfg, report):
-    check = "medikristal.unified_episode.runtime"
-    if not mkcfg(cfg).get("require_unified_episode"):
+    check = "klinik.unified_episode.runtime"
+    if not appcfg(cfg).get("require_unified_episode"):
         report.add(check, "SKIP", "runtime", "Unified episode is outside the configured legacy target profile.")
         return
 
     root = target(cfg)
-    with scratch_directory(root,"levelupdiag-mk-unified-") as td:
+    with scratch_directory(root,"levelupdiag-kl-unified-") as td:
         env = isolated_app_env(root, Path(td))
-        env["MEDIKRISTAL_AUTO_CREATE_SCHEMA"] = "1"
+        env["KLINIK_AUTO_CREATE_SCHEMA"] = "1"
         env.pop("PYTHONOPTIMIZE", None)
-        env["LEVELUPDIAG_MK_VERSION"] = mkcfg(cfg)["expected_version"]
-        env["LEVELUPDIAG_EPISODE_VERSION"] = mkcfg(cfg).get("expected_episode_version", mkcfg(cfg)["expected_version"])
-        env["LEVELUPDIAG_INTAKE_VERSION"] = mkcfg(cfg).get("expected_intake_version", "1.2.0")
+        env["LEVELUPDIAG_KLINIK_VERSION"] = appcfg(cfg)["expected_version"]
+        env["LEVELUPDIAG_EPISODE_VERSION"] = appcfg(cfg).get("expected_episode_version", appcfg(cfg)["expected_version"])
+        env["LEVELUPDIAG_INTAKE_VERSION"] = appcfg(cfg).get("expected_intake_version", "1.2.0")
         try:
             result = run_cmd(root, [sys.executable, str(tool(cfg) / "probes/unified_episode.py"), str(root)],
                              timeout=150, env=env)

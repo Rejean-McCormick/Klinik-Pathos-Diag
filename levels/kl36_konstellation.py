@@ -1,5 +1,5 @@
 import json,re,sys,shutil
-from ._mk_common import target,tool,run as run_cmd
+from ._app_common import target,tool,run as run_cmd
 
 def run(cfg,report):
     root=target(cfg)

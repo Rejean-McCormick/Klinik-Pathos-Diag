@@ -1,6 +1,6 @@
 """Pin the exact delivered candidate before permitting execution of its code."""
-from ._mk_common import mkcfg,read_json,sha256,target
-from .mk50_packaging import verify_delivery_manifest,verify_sbom_lock
+from ._app_common import appcfg,read_json,sha256,target
+from .kl50_packaging import verify_delivery_manifest,verify_sbom_lock
 
 def run(cfg,report):
     root=target(cfg); profile=cfg["klinik"]; errors=[]
@@ -8,11 +8,11 @@ def run(cfg,report):
         path=root/"manifest.json"
         if sha256(path)!=profile["pinned_manifest_sha256"]:
             errors.append({"reason":"candidate_manifest_does_not_match_pinned_generation"})
-        errors.extend(verify_delivery_manifest(root,read_json(path),mkcfg(cfg)["expected_version"]))
+        errors.extend(verify_delivery_manifest(root,read_json(path),appcfg(cfg)["expected_version"]))
         sbom=read_json(root/"sbom.cdx.json")
         errors.extend(verify_sbom_lock(root,sbom))
         component=sbom.get("metadata",{}).get("component",{})
-        if component.get("name")!="medikristal" or component.get("version")!=mkcfg(cfg)["expected_version"]:
+        if component.get("name")!="klinik" or component.get("version")!=appcfg(cfg)["expected_version"]:
             errors.append({"reason":"sbom_product_version_mismatch"})
         if sha256(root/"tools/reconciliation.json")!=profile["pinned_reconciliation_sha256"]:
             errors.append({"reason":"source_reconciliation_generation_mismatch"})

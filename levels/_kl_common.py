@@ -1,8 +1,8 @@
-"""Klinik data locators, separate from the product checkout and its legacy namespace."""
+"""Klinik data locators, separate from the product checkout ."""
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
-from ._mk_common import target, isolated_app_env, mkcfg
+from ._app_common import target, isolated_app_env, appcfg
 
 
 def layout(cfg):
@@ -16,23 +16,25 @@ def layout(cfg):
     idx=Path(profile.get("index_relative",""))
     if idx.is_absolute() or ".." in idx.parts or not idx.parts:
         raise ValueError("Invalid relative index locator")
-    bridges=Path(mkcfg(cfg).get("corpus_bridge_root","corpus-bridges"))
+    bridges=Path(appcfg(cfg).get("corpus_bridge_root","corpus-bridges"))
     if bridges.is_absolute() or ".." in bridges.parts:
         raise ValueError("Invalid bridge locator")
     def under(rel):
+        rel=Path(rel)
+        if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+            raise ValueError("Invalid reference locator")
         p=(ref/rel).resolve()
         if not p.is_relative_to(ref):
             raise ValueError("Reference locator escapes configured root")
         return p
     return {
-        "reference":ref,"medical_root":under("MediKristal-Donnees"),
+        "reference":ref,"medical_root":under(profile.get("medical_relative","Klinik-Donnees")),
         "index":under(idx),"projection":under("reference-projection.sqlite"),
-        "bridge":under(bridges),"fixture":under("Kristal-MediKristal-Synthetic"),
+        "bridge":under(bridges),"fixture":under(profile.get("fixture_relative","Kristal-Klinik-Synthetic")),
         "pathos_root":pathos,"pathos_medical":pathos/"Pathos-Medical-02",
         "pathos_staging":pathos/"Pathos-Staging-01",
         "framework":locate("framework_root","../../Kristal/Kristal-Framework"),
-        "pack":locate("pack_root","../../Kristal/Kristal-Integration-Pack"),
-        "archive":locate("archive_root","../Archives/MediKristal")
+        "pack":locate("pack_root","../../Kristal/Kristal-Integration-Pack")
     }
 
 
@@ -43,6 +45,12 @@ def test_env(cfg,scratch):
         ("PATHOS_MEDICAL_ROOT","pathos_medical"),("PATHOS_STAGING_ROOT","pathos_staging"),
         ("PATHOS_FRAMEWORK_ROOT","framework"),("PATHOS_PACK_ROOT","pack")
     )})
+    pin=cfg.get("klinik",{}).get("pinned_fixture_receipt_sha256")
+    receipt=loc["fixture"]/"derived/klinik/receipt.json"
+    if pin and receipt.is_file():
+        from ._app_common import sha256
+        if sha256(receipt)==pin:
+            env.update(KLINIK_TEST_NATIVE_WORKSPACE=str(loc["fixture"]), KLINIK_TEST_NATIVE_RECEIPT_SHA256=pin)
     return env
 
 

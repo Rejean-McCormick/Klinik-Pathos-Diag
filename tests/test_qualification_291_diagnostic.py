@@ -2,9 +2,9 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from levels.mk50_packaging import attest_source_snapshots
-from levels._mk_common import sha256
-from levels.mk70_claims import coverage_details
+from levels.kl50_packaging import attest_source_snapshots
+from levels._app_common import sha256
+from levels.kl70_claims import coverage_details
 
 
 class HistoricalEvidence(unittest.TestCase):
@@ -30,7 +30,7 @@ class HistoricalEvidence(unittest.TestCase):
             self.assertEqual(attest_source_snapshots([{**row,"filename":"../x.zip"}],[root])[0],"FAIL")
 
     def test_coverage_observations_use_relative_module_names_and_real_missing_lines(self):
-        data={"files":{"C:\\tmp\\medikristal\\api.py":{"summary":{"num_statements":10,"missing_lines":2,"percent_covered":80},"missing_lines":[4,6]}}}
+        data={"files":{"C:\\tmp\\klinik\\api.py":{"summary":{"num_statements":10,"missing_lines":2,"percent_covered":80},"missing_lines":[4,6]}}}
         row=coverage_details(data)[0]
-        self.assertEqual(row["module"],"medikristal/api.py")
+        self.assertEqual(row["module"],"klinik/api.py")
         self.assertEqual(row["missing_lines"],[4,6])

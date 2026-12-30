@@ -25,8 +25,8 @@ def tool(cfg) -> Path:
     return Path(cfg["_tool_root"])
 
 
-def mkcfg(cfg) -> dict:
-    return cfg.get("medikristal", {})
+def appcfg(cfg) -> dict:
+    return cfg.get("application", {})
 
 
 def read_json(path: Path):
@@ -42,11 +42,11 @@ def sha256(path: Path) -> str:
 
 
 def python_env(root: Path, extra: dict | None = None) -> dict:
-    env = {k:v for k,v in os.environ.items() if not k.upper().startswith(("MEDIKRISTAL_", "KLINIK_", "PATHOS_", "PYTEST_", "GIT_")) and k.upper() not in {"PYTHONHOME","PYTHONOPTIMIZE","PYTHONPATH","VIRTUAL_ENV","COVERAGE_FILE","COVERAGE_PROCESS_START"}}
+    env = {k:v for k,v in os.environ.items() if not k.upper().startswith(("KLINIK_", "PATHOS_", "PYTEST_", "GIT_")) and k.upper() not in {"PYTHONHOME","PYTHONOPTIMIZE","PYTHONPATH","VIRTUAL_ENV","COVERAGE_FILE","COVERAGE_PROCESS_START"}}
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
-    # Isolate MediKristal campaigns from unrelated globally installed pytest
+    # Isolate Klinik campaigns from unrelated globally installed pytest
     # plugins; pytest-cov is loaded explicitly in the coverage campaign.
     env["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     env["PYTHONPATH"] = str(root / "backend") + os.pathsep + str(root)
@@ -69,22 +69,22 @@ def isolated_app_env(root: Path, scratch: Path) -> dict:
     blobs = scratch / "blobs"
     blobs.mkdir(exist_ok=True)
     return python_env(root, {
-        "MEDIKRISTAL_DATABASE_URL": f"sqlite+pysqlite:///{(scratch / 'isolated.db').as_posix()}",
-        "MEDIKRISTAL_BLOB_DIR": str(blobs),
-        "MEDIKRISTAL_ENV": "test",
-        "MEDIKRISTAL_ALLOW_TEST_TOKEN": "1",
-        "MEDIKRISTAL_AUTH_SECRET": "x" * 64,
-        "MEDIKRISTAL_LOCAL_EPISODE_DEMO": "0",
-        "MEDIKRISTAL_AUTO_CREATE_SCHEMA": "0",
+        "KLINIK_DATABASE_URL": f"sqlite+pysqlite:///{(scratch / 'isolated.db').as_posix()}",
+        "KLINIK_BLOB_DIR": str(blobs),
+        "KLINIK_ENV": "test",
+        "KLINIK_ALLOW_TEST_TOKEN": "1",
+        "KLINIK_AUTH_SECRET": "x" * 64,
+        "KLINIK_LOCAL_EPISODE_DEMO": "0",
+        "KLINIK_AUTO_CREATE_SCHEMA": "0",
         "KLINIK_PATHOS_WORKSHOP": "0",
         "PYTHONNOUSERSITE": "1",
-        "MEDIKRISTAL_PUBLIC_INDEX": "",
-        "MEDIKRISTAL_REFERENCE_PROJECTION": "",
-        "MEDIKRISTAL_CORPUS_BRIDGE_ROOT": "",
-        "MEDIKRISTAL_KRISTAL_WORKSPACE": "",
-        "MEDIKRISTAL_KRISTAL_RECEIPT_SHA256": "",
-        "MEDIKRISTAL_CONTRACT_DIR": str(root / "contracts"),
-        "MEDIKRISTAL_FRONTEND_DIR": str(root / "frontend"),
+        "KLINIK_PUBLIC_INDEX": "",
+        "KLINIK_REFERENCE_PROJECTION": "",
+        "KLINIK_CORPUS_BRIDGE_ROOT": "",
+        "KLINIK_KRISTAL_WORKSPACE": "",
+        "KLINIK_KRISTAL_RECEIPT_SHA256": "",
+        "KLINIK_CONTRACT_DIR": str(root / "contracts"),
+        "KLINIK_FRONTEND_DIR": str(root / "frontend"),
         "TMPDIR": str(scratch), "TEMP": str(scratch), "TMP": str(scratch),
     })
 

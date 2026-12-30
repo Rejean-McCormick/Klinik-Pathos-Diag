@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from levels._mk_common import frontend_assets, isolated_app_env
-from levels.mk35_unified_episode import REQUIRED_CHECKS, classify
+from levels._app_common import frontend_assets, isolated_app_env
+from levels.kl35_unified_episode import REQUIRED_CHECKS, classify
 
 
 class UnifiedEpisodeTests(unittest.TestCase):
@@ -29,15 +29,15 @@ class UnifiedEpisodeTests(unittest.TestCase):
 
     def test_app_tests_override_inherited_database_blob_root_and_local_demo(self):
         with tempfile.TemporaryDirectory() as td, patch.dict("os.environ", {
-            "MEDIKRISTAL_DATABASE_URL": "postgresql://production.invalid/db",
-            "MEDIKRISTAL_BLOB_DIR": "/private/blob-store",
-            "MEDIKRISTAL_LOCAL_EPISODE_DEMO": "1",
+            "KLINIK_DATABASE_URL": "postgresql://production.invalid/db",
+            "KLINIK_BLOB_DIR": "/private/blob-store",
+            "KLINIK_LOCAL_EPISODE_DEMO": "1",
         }):
             scratch = Path(td)
             env = isolated_app_env(scratch, scratch)
-            self.assertEqual(env["MEDIKRISTAL_DATABASE_URL"], f"sqlite+pysqlite:///{(scratch / 'isolated.db').as_posix()}")
-            self.assertEqual(Path(env["MEDIKRISTAL_BLOB_DIR"]), scratch / "blobs")
-            self.assertEqual(env["MEDIKRISTAL_LOCAL_EPISODE_DEMO"], "0")
+            self.assertEqual(env["KLINIK_DATABASE_URL"], f"sqlite+pysqlite:///{(scratch / 'isolated.db').as_posix()}")
+            self.assertEqual(Path(env["KLINIK_BLOB_DIR"]), scratch / "blobs")
+            self.assertEqual(env["KLINIK_LOCAL_EPISODE_DEMO"], "0")
 
     def test_asset_checks_cover_unified_intake_and_preserve_legacy_profile(self):
         self.assertEqual(frontend_assets({}), ("index.html", "app.js", "styles.css"))

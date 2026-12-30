@@ -1,19 +1,19 @@
 from __future__ import annotations
 import email.parser, hashlib, json, re, zipfile
 from pathlib import Path
-from ._mk_common import frontend_assets, mkcfg, parse_pinned_requirements, read_json, sha256, target
+from ._app_common import frontend_assets, appcfg, parse_pinned_requirements, read_json, sha256, target
 
 
 def verify_delivery_manifest(root: Path, manifest: dict, expected_version: str) -> list[dict]:
     """Check both declared bytes AND full source coverage, without executing target code.
 
-    This mirrors the recorded MediKristal delivery-manifest/2 inclusion policy.
+    This mirrors the recorded Klinik delivery-manifest/2 inclusion policy.
     Snapshot dump metadata and diagnostic output are not product source files.
     """
     excluded_dirs = {'.git', '.levelupdiag', '.pytest_cache', '__pycache__',
                      '.venv', 'venv', 'dist', 'build', 'levelupdiag_zip_runs'}
     excluded_dirs.update({".local", "pytest-of-agent"})
-    excluded_files = {'manifest.json', '.coverage', 'SMARTDUMP_INDEX.txt',
+    excluded_files = {'manifest.json', '.coverage', 'SMARTDUMP_INDEX.txt', 'SNAPSHOT_INDEX.txt',
                       'Launch_MULTiSmartDump.lnk'}
     excluded_suffixes = {'.pyc', '.pyo', '.zip', '.whl'}
     expected = set()
@@ -32,7 +32,7 @@ def verify_delivery_manifest(root: Path, manifest: dict, expected_version: str) 
             continue
         expected.add(rel.as_posix())
     issues = []
-    if manifest.get('format') != 'medikristal.delivery-manifest/2':
+    if manifest.get('format') != 'klinik.delivery-manifest/2':
         issues.append({'path': 'manifest.json', 'reason': 'unsupported_format'})
     if manifest.get('api_version') != expected_version:
         issues.append({'path': 'manifest.json', 'reason': 'wrong_api_version'})
@@ -85,7 +85,7 @@ def verify_sbom_lock(root: Path, sbom: dict) -> list[dict]:
     prop_list = sbom.get('metadata', {}).get('properties', [])
     props = {x.get('name'): x.get('value') for x in prop_list if isinstance(x, dict)}
     actual_digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if props.get('medikristal:requirements-lock-sha256') != actual_digest:
+    if props.get('klinik:requirements-lock-sha256') != actual_digest:
         errors.append({'reason': 'stale_or_missing_lock_digest'})
     # The lock has one approved optional extra (psycopg[binary]). Flattened
     # name/version equality must not obscure a change in packaging semantics.
@@ -93,8 +93,8 @@ def verify_sbom_lock(root: Path, sbom: dict) -> list[dict]:
     for c in components:
         properties = c.get('properties', [])
         parsed = {x.get('name'): x.get('value') for x in properties if isinstance(x, dict)}
-        if parsed.get('medikristal:extras'):
-            declared_extras[re.sub(r'[-_.]+', '-', c['name']).lower()] = parsed['medikristal:extras']
+        if parsed.get('klinik:extras'):
+            declared_extras[re.sub(r'[-_.]+', '-', c['name']).lower()] = parsed['klinik:extras']
     observed_extras = {}
     for line in path.read_text(encoding='utf-8').splitlines():
         line = line.strip()
@@ -109,22 +109,22 @@ def verify_sbom_lock(root: Path, sbom: dict) -> list[dict]:
 
 
 def run(cfg, report):
-    root=target(cfg); expected=mkcfg(cfg)
+    root=target(cfg); expected=appcfg(cfg)
     # Verify declared entries and independently enumerate required source files.
     # A truncated manifest must never get a false PASS merely because each
     # remaining listed hash is accurate.
     try:
         manifest = read_json(root / 'manifest.json')
         bad = verify_delivery_manifest(root, manifest, str(expected.get('expected_version', '')))
-        report.add('medikristal.delivery.manifest_hashes', 'FAIL' if bad else 'PASS', 'delivery',
+        report.add('klinik.delivery.manifest_hashes', 'FAIL' if bad else 'PASS', 'delivery',
                    'Source manifest hashes, declared members and complete source inventory agree.' if not bad else
                    'Source manifest has missing, unlisted, duplicate, unsafe or stale entries.',
                    evidence=bad[:100] if bad else {'files': len(manifest['files'])})
     except Exception as exc:
-        report.add('medikristal.delivery.manifest_hashes', 'FAIL', 'delivery',
+        report.add('klinik.delivery.manifest_hashes', 'FAIL', 'delivery',
                    'Delivery manifest could not be verified.', evidence=f'{type(exc).__name__}: {exc}')
 
-    sums=root/'dist/SHA256SUMS'; wheels=list((root/'dist').glob('medikristal-*.whl')) if (root/'dist').exists() else []
+    sums=root/'dist/SHA256SUMS'; wheels=list((root/'dist').glob('klinik-*.whl')) if (root/'dist').exists() else []
     wheel=wheels[0] if len(wheels)==1 else None
     sum_ok=False; declared=None
     if wheel and sums.is_file():
@@ -132,7 +132,7 @@ def run(cfg, report):
             parts=line.split()
             if len(parts)>=2 and Path(parts[-1]).name==wheel.name: declared=parts[0]; break
         sum_ok=declared==sha256(wheel)
-    report.add('medikristal.delivery.wheel_checksum','PASS' if sum_ok else 'FAIL','delivery',
+    report.add('klinik.delivery.wheel_checksum','PASS' if sum_ok else 'FAIL','delivery',
                'Wheel checksum matches dist/SHA256SUMS.' if sum_ok else 'Wheel or matching SHA256SUMS entry is missing/stale.',
                evidence={'wheel':wheel.name if wheel else None,'declared':declared,'actual':sha256(wheel) if wheel else None})
 
@@ -146,23 +146,23 @@ def run(cfg, report):
                 else:
                     text=z.read(meta_names[0]).decode('utf-8','replace')
                     msg=email.parser.Parser().parsestr(text); metadata={'Name':msg.get('Name'),'Version':msg.get('Version')}
-                    if msg.get('Name')!='medikristal' or msg.get('Version')!=expected.get('expected_version'): wheel_errors.append('package identity/version mismatch')
+                    if msg.get('Name')!='klinik' or msg.get('Version')!=expected.get('expected_version'): wheel_errors.append('package identity/version mismatch')
                 if cfg.get("klinik"):
-                    package=root/"backend/medikristal"
+                    package=root/"backend/klinik"
                     for item in package.rglob("*"):
                         if item.is_file() and (item.suffix==".py" or item.suffix==".json") and "__pycache__" not in item.parts:
-                            member="medikristal/"+item.relative_to(package).as_posix()
+                            member="klinik/"+item.relative_to(package).as_posix()
                             if member not in names or z.read(member)!=item.read_bytes():
                                 wheel_errors.append(member)
                 for name in ('openapi.json','domain.schema.json','traceability.json'):
-                    member=f'medikristal/_assets/contracts/{name}'
+                    member=f'klinik/_assets/contracts/{name}'
                     if member not in names or z.read(member)!=(root/'contracts'/name).read_bytes(): wheel_errors.append(member)
                 for name in sorted(set(frontend_assets(expected)) | {x.relative_to(root/"frontend").as_posix() for x in (root/"frontend").rglob("*") if x.is_file()}):
-                    member=f'medikristal/_assets/frontend/{name}'
+                    member=f'klinik/_assets/frontend/{name}'
                     if member not in names or z.read(member)!=(root/'frontend'/name).read_bytes(): wheel_errors.append(member)
         except Exception as exc: wheel_errors.append(f'{type(exc).__name__}: {exc}')
     else: wheel_errors.append('wheel missing')
-    report.add('medikristal.delivery.wheel_contents','FAIL' if wheel_errors else 'PASS','delivery',
+    report.add('klinik.delivery.wheel_contents','FAIL' if wheel_errors else 'PASS','delivery',
                'Wheel metadata and embedded runtime assets match repository sources.' if not wheel_errors else 'Wheel contents are stale or incomplete.',
                evidence=wheel_errors or metadata)
 
@@ -171,11 +171,11 @@ def run(cfg, report):
         sbom=read_json(root/'sbom.cdx.json')
         sbom_errors.extend(verify_sbom_lock(root, sbom))
         app=sbom.get('metadata',{}).get('component',{})
-        if app.get('name')!='medikristal' or app.get('version')!=expected.get('expected_version'):
+        if app.get('name')!='klinik' or app.get('version')!=expected.get('expected_version'):
             sbom_errors.append({'reason':'metadata_component_mismatch','component':app})
     except Exception as exc:
         sbom_errors.append(f'{type(exc).__name__}: {exc}')
-    report.add('medikristal.delivery.sbom_lock_alignment','FAIL' if sbom_errors else 'PASS','delivery',
+    report.add('klinik.delivery.sbom_lock_alignment','FAIL' if sbom_errors else 'PASS','delivery',
                'SBOM direct components, optional extras and exact lock SHA-256 agree.' if not sbom_errors else
                'SBOM and pinned runtime lock differ or evidence is incomplete.',
                evidence=sbom_errors or {'components':len(sbom['components'])})
@@ -185,16 +185,16 @@ def run(cfg, report):
         if cfg.get("klinik"):
             roots=[Path(x) for x in cfg["klinik"].get("source_snapshot_roots",[])]
             verdict,evidence=attest_source_snapshots(snaps,roots)
-            report.add("medikristal.delivery.source_snapshot_attestation",verdict,"delivery",
+            report.add("klinik.delivery.source_snapshot_attestation",verdict,"delivery",
                        "Historical archive descriptors reconciled against available exact local originals; missing incomplete descriptors remain failures.",
                        evidence=evidence)
         else:
             malformed=[row.get("filename") for row in snaps if not re.fullmatch(r"[a-f0-9]{64}",str(row.get("sha256",""))) or int(row.get("size_bytes",0))<=0 or int(row.get("entries",0))<=0]
-            report.add("medikristal.delivery.source_snapshot_attestation","FAIL" if not snaps or malformed else "WARN","delivery",
+            report.add("klinik.delivery.source_snapshot_attestation","FAIL" if not snaps or malformed else "WARN","delivery",
                        "Source archive descriptor metadata; original archives not reverified.",
                        evidence={"snapshots":len(snaps),"malformed":malformed})
     except Exception as exc:
-        report.add("medikristal.delivery.source_snapshot_attestation","FAIL","delivery","Source snapshot provenance descriptor could not be parsed.",evidence=str(exc))
+        report.add("klinik.delivery.source_snapshot_attestation","FAIL","delivery","Source snapshot provenance descriptor could not be parsed.",evidence=str(exc))
 
 
 def attest_source_snapshots(snaps, roots):
@@ -212,7 +212,7 @@ def attest_source_snapshots(snaps, roots):
     wanted={x["filename"]:x for x in snaps if isinstance(x,dict) and x.get("filename") in names}
     candidates={name:[] for name in names}
     # Search read-only, bounded by known locations. Never descend into data, venvs or Git.
-    exclusions={".git",".local",".levelupdiag","referenceData".casefold(),"runtime","node_modules",".venv","venv","build","dist",".cache","__pycache__","site-packages","medikristal-donnees","corpus-bridges","pathos-staging-01","pathos-medical-02"}
+    exclusions={".git",".local",".levelupdiag","referenceData".casefold(),"runtime","node_modules",".venv","venv","build","dist",".cache","__pycache__","site-packages","klinik-donnees","corpus-bridges","pathos-staging-01","pathos-medical-02"}
     for root in roots:
         if not root.is_dir(): continue
         for folder,dirs,files in walk(root,followlinks=False):

@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from levelupdiag_core.runner import run_campaign
-from levels._mk_common import scratch_directory
+from levels._app_common import scratch_directory
 
 
 def safe_extract(archive: Path, destination: Path) -> None:
@@ -34,7 +34,12 @@ def find_target(extracted: Path) -> Path:
     candidates = []
     for path in [extracted, *[p for p in extracted.rglob('*') if p.is_dir()]]:
         if (path / 'backend/pyproject.toml').is_file() and (path / 'contracts/openapi.json').is_file():
-            candidates.append(path)
+            from levels._app_common import parse_project
+            try:
+                if parse_project(path).get("name")=="klinik":
+                    candidates.append(path)
+            except (ValueError, KeyError, OSError):
+                continue
     if len(candidates) != 1:
         raise SystemExit(f"Expected one Klinik repository in ZIP; found {len(candidates)}")
     return candidates[0]
@@ -43,7 +48,7 @@ def find_target(extracted: Path) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description='Run LevelUpDiag-Klinik against a delivery ZIP without modifying the archive.')
     parser.add_argument('archive', type=Path)
-    parser.add_argument('campaign', nargs='?', default='release', choices=['baseline','software','delivery','corpus','release','deep','archives'])
+    parser.add_argument('campaign', nargs='?', default='release', choices=['baseline','software','delivery','corpus','release','deep'])
     parser.add_argument('--output', type=Path, default=Path('levelupdiag_zip_runs'))
     parser.add_argument('--jobs', type=int, default=3)
     parser.add_argument('--fail-fast', action='store_true')

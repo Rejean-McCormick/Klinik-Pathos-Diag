@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from levels.mk45_corpus_bridges import FILES, FORMAT, audit, checked_path
+from levels.kl45_corpus_bridges import FILES, FORMAT, audit, checked_path
 
 def write(root, rel, value):
     target = root / rel
@@ -24,13 +24,13 @@ def fixture(root):
     for name in FILES:
         data = sets if name == "source-record-sets.json" else {}
         files[name] = write(root,"prepared/cim-11/"+name,data)
-        assert files[name] == write(root,ws+"/canon/domain/medikristal/"+name,data)
+        assert files[name] == write(root,ws+"/canon/domain/klinik/"+name,data)
     q = {"valid": True, "reference_coverage_match": True, "read_only": True, "framework_version": "11.0.0-draft.4",
          "namespace_id": ns, "graph_sha256": files["semantic-graph.json"], "catalog_sha256": files["dictionary-catalog.json"],
          "integration_pack": "coverage-and-check-matched"}
     r = {"source":"cim-11","status":"native_build_verified","clinical_admission":False,"publication":"not_published","activation":"not_activated",
          "members":6,"files":files,"workspace":ws,"commitment":"sha256:"+"c"*64,"state_ref":"urn:test:state"}
-    r["qualification_sha256"]=write(root,ws+"/derived/medikristal/qualification.json",q)
+    r["qualification_sha256"]=write(root,ws+"/derived/klinik/qualification.json",q)
     r["build_receipt_sha256"]=write(root,ws+"/build/v9/build-receipt.json",{})
     r["snapshot_sha256"]=write(root,ws+"/build/v9/state-snapshot.json",{"state_ref":r["state_ref"],"logical_commitment":{"digest":r["commitment"]},"members":[{"artifact_id":ns+":"+n} for n in FILES]})
     write(root,"receipts/cim-11.json",r)
@@ -54,7 +54,7 @@ class CorpusBridgeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);expected=fixture(root)
             self.assertEqual(audit(root,expected)[0],"PASS")
-            write(root,"workspaces/cim-11-attempt-001/canon/domain/medikristal/semantic-graph.json",{"changed":True})
+            write(root,"workspaces/cim-11-attempt-001/canon/domain/klinik/semantic-graph.json",{"changed":True})
             self.assertEqual(audit(root,expected)[0],"FAIL")
     def test_unqualified_and_traversal_rejected(self):
         with tempfile.TemporaryDirectory() as td:

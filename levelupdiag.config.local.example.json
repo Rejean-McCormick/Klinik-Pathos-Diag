@@ -6,7 +6,10 @@
     "pathos_root": "C:\\mycode\\Klinik\\Data",
     "framework_root": "C:\\mycode\\Kristal\\Kristal-Framework",
     "pack_root": "C:\\mycode\\Kristal\\Kristal-Integration-Pack",
-    "archive_root": "C:\\mycode\\Klinik-retrait-20261219-093534-212372\\dossiers\\Consolidation-2.9\\Archives\\MediKristal"
+    "medical_relative": "Klinik-Donnees",
+    "fixture_relative": "Kristal-Klinik-Synthetic",
+    "index_relative": "Klinik-Donnees/index-public/5cb776776b58b7ca56019862e4bbf10ffc9291acae1185c7b71c76904456e247.sqlite3",
+    "pinned_fixture_receipt_sha256": null
   },
   "execution": {
     "max_parallel": 3

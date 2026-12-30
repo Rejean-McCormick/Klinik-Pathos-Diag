@@ -1,4 +1,4 @@
-"""Independent software-only proof gates for MediKristal snapshots (no clinical claim)."""
+"""Independent software-only proof gates for Klinik snapshots (no clinical claim)."""
 from __future__ import annotations
 
 import hashlib
@@ -7,11 +7,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from levels.mk30_runtime_smoke import assess_engineering_only_capabilities
-from levels.mk50_packaging import verify_delivery_manifest, verify_sbom_lock
+from levels.kl30_runtime_smoke import assess_engineering_only_capabilities
+from levels.kl50_packaging import verify_delivery_manifest, verify_sbom_lock
 
 
-class MediKristalCrossOwnerIntegrityTests(unittest.TestCase):
+class KlinikCrossOwnerIntegrityTests(unittest.TestCase):
     def test_only_engineering_use_and_bounded_external_adapters_pass(self):
         caps = {
             'provider_network': {
@@ -43,7 +43,7 @@ class MediKristalCrossOwnerIntegrityTests(unittest.TestCase):
         file = root / 'app.py'
         file.write_text('print("synthetic")\n', encoding='utf-8')
         raw = file.read_bytes()
-        return {'format': 'medikristal.delivery-manifest/2', 'api_version': '0.2.0',
+        return {'format': 'klinik.delivery-manifest/2', 'api_version': '0.2.0',
                 'files': [{'path': 'app.py', 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}]}
 
     def test_manifest_complete_and_omitted_source_detected(self):
@@ -70,12 +70,12 @@ class MediKristalCrossOwnerIntegrityTests(unittest.TestCase):
         raw = b'fastapi==0.128.2\npsycopg[binary]==3.3.6\n'
         (root / 'backend/requirements.lock').write_bytes(raw)
         sbom = {
-            'metadata': {'properties': [{'name': 'medikristal:requirements-lock-sha256',
+            'metadata': {'properties': [{'name': 'klinik:requirements-lock-sha256',
                                          'value': hashlib.sha256(raw).hexdigest()}]},
             'components': [
                 {'name': 'fastapi', 'version': '0.128.2', 'properties': []},
                 {'name': 'psycopg', 'version': '3.3.6', 'properties': [
-                    {'name': 'medikristal:extras', 'value': 'binary'}]},
+                    {'name': 'klinik:extras', 'value': 'binary'}]},
             ],
         }
         return sbom

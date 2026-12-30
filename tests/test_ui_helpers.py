@@ -10,7 +10,7 @@ class UIHelperTests(unittest.TestCase):
     def test_detect_repository_and_zip(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            repo = root / "MediKristal"
+            repo = root / "Klinik"
             (repo / "backend").mkdir(parents=True)
             (repo / "contracts").mkdir()
             (repo / "backend" / "pyproject.toml").write_text("[project]\nname='x'\n", encoding="utf-8")
@@ -27,18 +27,18 @@ class UIHelperTests(unittest.TestCase):
             self.assertIsNone(detect_target_kind(root / "missing.zip"))
 
     def test_default_target_is_requested_windows_repo_path(self):
-        self.assertEqual(DEFAULT_TARGET, r"C:\mycode\Klinik\Consolidation-2.9\Klinik-2.9.1")
+        self.assertEqual(DEFAULT_TARGET, r"C:\mycode\Klinik\Klinik")
 
     def test_summary_text_contains_verdict_and_levels(self):
         rendered = summary_text({
             "selection": "release",
             "verdict": "WARN",
             "run_id": "run-1",
-            "target_repo_root": "/tmp/MediKristal",
-            "levels": [{"id": "MK20", "verdict": "PASS", "name": "Contracts"}],
+            "target_repo_root": "/tmp/Klinik",
+            "levels": [{"id": "KL20", "verdict": "PASS", "name": "Contracts"}],
         })
         self.assertIn("Verdict: WARN", rendered)
-        self.assertIn("MK20", rendered)
+        self.assertIn("KL20", rendered)
         self.assertIn("Contracts", rendered)
 
 

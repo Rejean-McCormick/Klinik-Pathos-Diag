@@ -3,7 +3,7 @@
   "standard": "LevelUpDiag",
   "standard_version": "1.1.2",
   "suite_name": "LevelUpDiag-Klinik",
-  "suite_version": "1.4.2",
+  "suite_version": "1.4.3",
   "repository_mode": "standalone-target-diagnostics-suite",
   "control_dir_default": ".levelupdiag",
   "levels": [
@@ -107,10 +107,10 @@
       "purpose": "Perform bounded conservative secret and sensitive-file hygiene checks."
     },
     {
-      "id": "MK10",
+      "id": "KL10",
       "name": "Klinik Identity and Layout",
-      "module": "levels.mk10_identity_layout",
-      "category": "medikristal_structure",
+      "module": "levels.kl10_identity_layout",
+      "category": "klinik_structure",
       "order": 100,
       "required": true,
       "depends_on": [
@@ -129,7 +129,7 @@
       "order": 105,
       "required": true,
       "depends_on": [
-        "MK10"
+        "KL10"
       ],
       "timeout_seconds": 180,
       "parallel_safe": true,
@@ -150,29 +150,29 @@
       "purpose": "Verify installed exact direct dependencies, interpreter independence and required test tools."
     },
     {
-      "id": "MK20",
+      "id": "KL20",
       "name": "Contract and Traceability Integrity",
-      "module": "levels.mk20_contract_traceability",
-      "category": "medikristal_contracts",
+      "module": "levels.kl20_contract_traceability",
+      "category": "klinik_contracts",
       "order": 110,
       "required": true,
       "depends_on": [
-        "MK10"
+        "KL10"
       ],
       "timeout_seconds": 120,
       "parallel_safe": true,
       "purpose": "Independently validate OpenAPI/domain/traceability invariants, runtime asset parity and acceptance-matrix completeness."
     },
     {
-      "id": "MK30",
+      "id": "KL30",
       "name": "Runtime API Smoke",
-      "module": "levels.mk30_runtime_smoke",
-      "category": "medikristal_runtime",
+      "module": "levels.kl30_runtime_smoke",
+      "category": "klinik_runtime",
       "order": 120,
       "required": true,
       "depends_on": [
-        "MK10",
-        "MK20",
+        "KL10",
+        "KL20",
         "KL12",
         "KL15"
       ],
@@ -181,15 +181,15 @@
       "purpose": "Boot the FastAPI application on an isolated SQLite database and verify health, readiness, OpenAPI parity, UI serving, security headers and honest capability states."
     },
     {
-      "id": "MK35",
+      "id": "KL35",
       "name": "Unified episode runtime",
-      "module": "levels.mk35_unified_episode",
-      "category": "medikristal_runtime",
+      "module": "levels.kl35_unified_episode",
+      "category": "klinik_runtime",
       "order": 125,
       "required": true,
       "depends_on": [
-        "MK10",
-        "MK20",
+        "KL10",
+        "KL20",
         "KL12",
         "KL15"
       ],
@@ -212,14 +212,14 @@
       "purpose": "Exercise isolated synthetic core and native visual projection without clinical inference."
     },
     {
-      "id": "MK40",
+      "id": "KL40",
       "name": "Migration Cycle",
-      "module": "levels.mk40_migrations",
-      "category": "medikristal_database",
+      "module": "levels.kl40_migrations",
+      "category": "klinik_database",
       "order": 130,
       "required": true,
       "depends_on": [
-        "MK10",
+        "KL10",
         "KL12",
         "KL15"
       ],
@@ -228,14 +228,14 @@
       "purpose": "Run Alembic upgrade -> downgrade base -> upgrade on a disposable SQLite database and inspect critical integrity tables."
     },
     {
-      "id": "MK45",
+      "id": "KL45",
       "name": "Corpus bridge evidence",
-      "module": "levels.mk45_corpus_bridges",
-      "category": "medikristal_evidence",
+      "module": "levels.kl45_corpus_bridges",
+      "category": "klinik_evidence",
       "order": 135,
       "required": true,
       "depends_on": [
-        "MK10",
+        "KL10",
         "KL12"
       ],
       "timeout_seconds": 1200,
@@ -250,7 +250,7 @@
       "order": 136,
       "required": true,
       "depends_on": [
-        "MK45",
+        "KL45",
         "KL12"
       ],
       "timeout_seconds": 1200,
@@ -273,15 +273,15 @@
       "purpose": "Independently exercise engineering-only Pathos evidence and native Studio read ports with synthetic requests."
     },
     {
-      "id": "MK50",
+      "id": "KL50",
       "name": "Packaging and Provenance",
-      "module": "levels.mk50_packaging",
-      "category": "medikristal_delivery",
+      "module": "levels.kl50_packaging",
+      "category": "klinik_delivery",
       "order": 140,
       "required": true,
       "depends_on": [
-        "MK10",
-        "MK20",
+        "KL10",
+        "KL20",
         "KL12"
       ],
       "timeout_seconds": 180,
@@ -289,14 +289,14 @@
       "purpose": "Verify delivery manifest hashes, wheel checksum/metadata/assets, SBOM-lock agreement and packaged contract/frontend parity."
     },
     {
-      "id": "MK60",
+      "id": "KL60",
       "name": "Generated Artifact Reproducibility",
-      "module": "levels.mk60_reproducibility",
-      "category": "medikristal_reproducibility",
+      "module": "levels.kl60_reproducibility",
+      "category": "klinik_reproducibility",
       "order": 150,
       "required": true,
       "depends_on": [
-        "MK20",
+        "KL20",
         "KL12"
       ],
       "timeout_seconds": 1800,
@@ -304,15 +304,15 @@
       "purpose": "Regenerate contracts, validation evidence, runtime assets, SBOM and manifest in a temporary copy and detect checked-in drift without mutating the target."
     },
     {
-      "id": "MK70",
+      "id": "KL70",
       "name": "Delivery Claims Consistency",
-      "module": "levels.mk70_claims",
-      "category": "medikristal_evidence",
+      "module": "levels.kl70_claims",
+      "category": "klinik_evidence",
       "order": 160,
       "required": true,
       "depends_on": [
         "N05",
-        "MK20",
+        "KL20",
         "KL12",
         "KL15"
       ],
@@ -321,33 +321,19 @@
       "purpose": "Cross-check documented test/contract counts against fresh collection and generated validation evidence, keeping software and documentary evidence distinct."
     },
     {
-      "id": "MK80",
+      "id": "KL80",
       "name": "Deployment Configuration",
-      "module": "levels.mk80_deploy",
-      "category": "medikristal_operations",
+      "module": "levels.kl80_deploy",
+      "category": "klinik_operations",
       "order": 170,
       "required": true,
       "depends_on": [
-        "MK10",
+        "KL10",
         "KL12"
       ],
       "timeout_seconds": 120,
       "parallel_safe": true,
       "purpose": "Validate Compose topology, secret handling, non-root container intent and explicit external-integration limitations without starting Docker."
-    },
-    {
-      "id": "KL90",
-      "name": "Retirement archive evidence",
-      "module": "levels.kl90_archive",
-      "category": "evidence",
-      "order": 180,
-      "required": true,
-      "depends_on": [
-        "KL12"
-      ],
-      "timeout_seconds": 1200,
-      "parallel_safe": true,
-      "purpose": "Verify archived checkout ledger and nested Git object consistency. Never deletes or authorizes retirement."
     }
   ],
   "campaigns": {
@@ -360,9 +346,9 @@
         "N03",
         "N04",
         "N06",
-        "MK10",
+        "KL10",
         "KL12",
-        "MK20"
+        "KL20"
       ]
     },
     "software": {
@@ -375,14 +361,14 @@
         "N04",
         "N05",
         "N06",
-        "MK10",
+        "KL10",
         "KL12",
         "KL15",
-        "MK20",
-        "MK30",
-        "MK35",
+        "KL20",
+        "KL30",
+        "KL35",
         "KL36",
-        "MK40"
+        "KL40"
       ]
     },
     "delivery": {
@@ -395,16 +381,16 @@
         "N04",
         "N05",
         "N06",
-        "MK10",
+        "KL10",
         "KL12",
         "KL15",
-        "MK20",
-        "MK30",
-        "MK35",
+        "KL20",
+        "KL30",
+        "KL35",
         "KL36",
-        "MK40",
-        "MK50",
-        "MK80"
+        "KL40",
+        "KL50",
+        "KL80"
       ]
     },
     "release": {
@@ -417,22 +403,21 @@
         "N04",
         "N05",
         "N06",
-        "MK10",
+        "KL10",
         "KL12",
         "KL15",
-        "MK20",
-        "MK30",
-        "MK35",
+        "KL20",
+        "KL30",
+        "KL35",
         "KL36",
-        "MK40",
-        "MK45",
+        "KL40",
+        "KL45",
         "KL46",
         "KL47",
-        "MK50",
-        "MK60",
-        "MK70",
-        "MK80",
-        "KL90"
+        "KL50",
+        "KL60",
+        "KL70",
+        "KL80"
       ]
     },
     "deep": {
@@ -445,22 +430,21 @@
         "N04",
         "N05",
         "N06",
-        "MK10",
+        "KL10",
         "KL12",
         "KL15",
-        "MK20",
-        "MK30",
-        "MK35",
+        "KL20",
+        "KL30",
+        "KL35",
         "KL36",
-        "MK40",
-        "MK45",
+        "KL40",
+        "KL45",
         "KL46",
         "KL47",
-        "MK50",
-        "MK60",
-        "MK70",
-        "MK80",
-        "KL90"
+        "KL50",
+        "KL60",
+        "KL70",
+        "KL80"
       ]
     },
     "corpus": {
@@ -469,21 +453,10 @@
         "N00",
         "N01",
         "N02",
-        "MK10",
+        "KL10",
         "KL12",
-        "MK45",
+        "KL45",
         "KL46"
-      ]
-    },
-    "archives": {
-      "description": "Local copied archive verification, never authorizes deletion.",
-      "levels": [
-        "N00",
-        "N01",
-        "N02",
-        "MK10",
-        "KL12",
-        "KL90"
       ]
     }
   }

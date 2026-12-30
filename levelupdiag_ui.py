@@ -17,13 +17,13 @@ from tkinter.scrolledtext import ScrolledText
 from levelupdiag_core.manifest import load_manifest, resolve_selection
 from levelupdiag_core.runner import run_campaign
 from run_klinik_zip import find_target, safe_extract
-from levels._mk_common import scratch_directory
+from levels._app_common import scratch_directory
 
 APP_TITLE = "LevelUpDiag-Klinik"
-DEFAULT_TARGET = r"C:\mycode\Klinik\Consolidation-2.9\Klinik-2.9.1"
+DEFAULT_TARGET = r"C:\mycode\Klinik\Klinik"
 UNIFIED_TARGET = r"C:\mycode\Klinik\Klinik"
 INSTALLED_TARGET = DEFAULT_TARGET
-CAMPAIGNS = ("baseline", "software", "delivery", "corpus", "release", "deep", "archives")
+CAMPAIGNS = ("baseline", "software", "delivery", "corpus", "release", "deep")
 VERDICTS = (
     "PASS", "WARN", "FAIL", "SKIP", "BLOCKED", "PARTIAL",
     "ERROR", "INFRA_ERROR", "CONFIG_ERROR",
@@ -78,6 +78,56 @@ def summary_text(summary: dict) -> str:
     return "\n".join(lines)
 
 
+def _wormhole_button(parent):
+    """Open the ecosystem navigator without sending diagnostic data."""
+    import webbrowser
+    from tkinter import PhotoImage, TclError
+
+    def open_wormhole():
+        url = "http://127.0.0.1:47653/"
+        try:
+            if webbrowser.open_new_tab(url):
+                return
+        except (OSError, webbrowser.Error):
+            pass
+        messagebox.showerror("Wormhole", f"Aucun navigateur ne s’est ouvert. Ouvrez cette adresse manuellement.\n{url}", parent=parent)
+
+    button = ttk.Button(
+        parent, text="Ouvrir Wormhole", command=open_wormhole,
+        takefocus=True, cursor="hand2", padding=(6, 3),
+    )
+    # Embedded UCKK symbol keeps the launcher independent of the working directory.
+    symbol = (
+        "iVBORw0KGgoAAAANSUhEUgAAAC4AAAAUCAYAAADyWA/8AAACzElEQVR42s2Vz29UVRTHP+f2DVjeKB"
+        "0C2GjKtKhhgfwHEDYQ48YFhEQ3NISZYdoGEkBDAsGEGNKFhQKhM51OgSUrt7pz2YVxJRsSjSLFVI2G"
+        "TtB5tDPvfllMUeOP0Jl5JZ7kJu/lvu/7fu55552DJFa7Bo7li9li/mA7mmetVwqFzdli7mK7OkcbIa"
+        "c5UHl7Pv8yCUXQ4y9JpNrVtQU+X6p+Jfg0DjSTBPTAaGEvcDBlwcSaggN4gnNg+7KjuUPdQL9x4sR6"
+        "J00LK39TLv+85uDz5fIPmF1FVnp9ZGRrp+CNRnQe2BY0NNGJ3nUi6l2Kx4G4SfNKJ/rto0d3CN6XWe"
+        "nbavWn5wZ+98aNR8guCt4bLOYPtKO1CxdcjM0C3sV2udMv5joVbpFNg76WMTWQy21arW7bj/N5ZLsF"
+        "pXuVysJzB/+yUmkgOwv0u9TqMjc0dqQfbByoB00+7ubndt2I71dmPwHmgOHB0cLbz5wDvmcSyHRT24"
+        "mAS5JHJ1cuq0Mnj/T9Z4mMFN4S9i7w2zr1dJXtrsFb7XH2C8Ft4FW/FIz/66A5darX0BSAYLKTvp04"
+        "OIBvcgaoI45li/n9/zCJHn0IvIZYNEtNJuGZCPiDavWBwRXAMM1sHRtL/1kiuTeB0wAyJr4vlR7+b8"
+        "AB6m7dOLAANtgbL3/0tGcbNg2kgF82LPtrSfmZpKTeRXakkAfNAN6c7ZH3u2iBY9IH96ZnJ5LySizj"
+        "APd/XbwJ3AGcPJ+BXV/ZWog3vDSVpFfXGe8/fDhMh2HYsOU0uAziODD8t8c+l/wZC3oifBzB+ocuiq"
+        "Lvbt163DH40NjRrG/aTjmFYBlJoTMXyvs05vqQQhmhwYvARiAt/rjvA6ybUQAsAnUgAmqt7mQRRg1U"
+        "x4jwqpnZ7xiPBTVJc0HcZBjjHdTyNwxJYLa0IvwrWQ2oGWscJgdkgAwCzNDTY7YYX3gCgF2RFDNsRC"
+        "4AAAAASUVORK5CYII="
+    )
+    try:
+        button.wormhole_logo = PhotoImage(master=button, data=symbol)
+    except TclError:
+        button.configure(text="kOA · Ouvrir Wormhole")
+    else:
+        button.configure(image=button.wormhole_logo, compound="left")
+
+    def on_return(_event):
+        button.invoke()
+        return "break"
+
+    button.bind("<Return>", on_return)
+    return button
+
+
 class LevelUpDiagUI:
     def __init__(self, root: Tk):
         self.root = root
@@ -125,7 +175,10 @@ class LevelUpDiagUI:
         outer = ttk.Frame(self.root, padding=14)
         outer.pack(fill=BOTH, expand=True)
 
-        ttk.Label(outer, text=APP_TITLE, style="Title.TLabel").pack(anchor="w")
+        wormhole_bar = ttk.Frame(outer)
+        wormhole_bar.pack(fill="x")
+        _wormhole_button(wormhole_bar).pack(side="left", padx=(0, 10))
+        ttk.Label(wormhole_bar, text=APP_TITLE, style="Title.TLabel").pack(side="left")
         ttk.Label(
             outer,
             text="Validation structurée d'un dépôt ou d'une archive Klinik — sans réseau ni installation implicite.",

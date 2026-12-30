@@ -1,4 +1,4 @@
-"""Independent, local TestClient exercise of the MediKristal unified episode."""
+"""Independent, local TestClient exercise of the Klinik unified episode."""
 from __future__ import annotations
 
 import json
@@ -43,7 +43,7 @@ def exercise(client, drain, validate):
 
     v2 = get("/api/v2/openapi.json").json()
     intake_contract = get("/api/v2/intake/openapi.json").json()
-    expected = os.environ.get("LEVELUPDIAG_MK_VERSION", "2.9.0")
+    expected = os.environ.get("LEVELUPDIAG_KLINIK_VERSION", "2.9.0")
     intake_version = os.environ.get("LEVELUPDIAG_INTAKE_VERSION", "1.5.0")
     episode_version = os.environ.get("LEVELUPDIAG_EPISODE_VERSION", "2.5.0")
     assert v2["info"]["version"] == episode_version and intake_contract["info"]["version"] == intake_version
@@ -105,7 +105,7 @@ def exercise(client, drain, validate):
     projection = response.json()
     validate(projection)
     assert response.headers.get("cache-control") == "no-store"
-    assert projection["format"] == "medikristal.episode-de-soins/2.0"
+    assert projection["format"] == "klinik.episode-de-soins/2.0"
     assert projection["episode"]["id"] == draft["id"] and projection["episode"]["revision"] == state["revision"]
     assert projection["workflow"]["review_required"] and len(projection["workflow"]["results"]) == 2
     archived = get(path + "?revision=1").json()
@@ -116,7 +116,7 @@ def exercise(client, drain, validate):
 
 def main() -> int:
     root = Path(sys.argv[1]).resolve()
-    if not __debug__ or not os.environ.get("MEDIKRISTAL_DATABASE_URL", "").startswith("sqlite+pysqlite:///"):
+    if not __debug__ or not os.environ.get("KLINIK_DATABASE_URL", "").startswith("sqlite+pysqlite:///"):
         print(json.dumps({"error": "assertions and an isolated SQLite database are required"}))
         return 1
     sys.path.insert(0, str(root / "backend"))
@@ -124,12 +124,12 @@ def main() -> int:
         import httpx  # TestClient requires this optional dependency.
         from fastapi.testclient import TestClient
         from jsonschema import Draft202012Validator, FormatChecker
-        from medikristal.app import app
-        from medikristal.db import engine
-        from medikristal.worker import drain_once
+        from klinik.app import app
+        from klinik.db import engine
+        from klinik.worker import drain_once
     except ModuleNotFoundError as error:
         print(json.dumps({"missing_module": error.name}))
-        return 3 if not (error.name or "").startswith("medikristal") else 1
+        return 3 if not (error.name or "").startswith("klinik") else 1
 
     schema = json.loads((root / "contracts/episode-de-soins-v2.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema, format_checker=FormatChecker())

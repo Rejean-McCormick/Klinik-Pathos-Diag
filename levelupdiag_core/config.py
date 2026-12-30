@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import re
 from pathlib import Path
 from .util import read_json
 
@@ -27,10 +28,25 @@ def load_config(tool_root: Path, target_override=None):
     if local.exists():
         overlay=read_json(local)
         if cfg.get("klinik"):
-            allowed={"schema","target_repo_root","klinik","execution"}
-            locators={"reference_root","pathos_root","framework_root","pack_root","archive_root","index_relative","source_snapshot_roots"}
+            allowed={"schema","target_repo_root","klinik","execution","application"}
+            locators={"reference_root","pathos_root","framework_root","pack_root","medical_relative","fixture_relative","index_relative","source_snapshot_roots","pinned_fixture_receipt_sha256"}
             if not set(overlay)<=allowed or not set(overlay.get("klinik",{}))<=locators or not set(overlay.get("execution",{}))<={"max_parallel"}:
-                raise ConfigError("Local Klinik config may change only locators and max_parallel; pinned gates remain unchanged")
+                raise ConfigError("Local Klinik config may change only locators, unconfigured native pins and max_parallel")
+            if set(overlay.get("application",{}))-{"expected_bridge_receipts"}:
+                raise ConfigError("Application thresholds and source pins are immutable")
+            pin=overlay.get("klinik",{}).get("pinned_fixture_receipt_sha256")
+            if "pinned_fixture_receipt_sha256" in overlay.get("klinik",{}):
+                existing=cfg["klinik"].get("pinned_fixture_receipt_sha256")
+                if (existing is not None and pin!=existing) or (pin is not None and not (isinstance(pin,str) and re.fullmatch(r"[0-9a-f]{64}",pin))):
+                    raise ConfigError("Invalid or changed native fixture receipt pin")
+            if "expected_bridge_receipts" in overlay.get("application",{}):
+                pins=overlay["application"]["expected_bridge_receipts"]
+                existing=cfg["application"].get("expected_bridge_receipts")
+                if existing is not None and pins!=existing:
+                    raise ConfigError("Bridge pins cannot change")
+                sources=set(cfg["application"]["expected_bridge_counts"])
+                if not isinstance(pins,dict) or set(pins)!=sources or any(not isinstance(v,dict) or set(v)!={"commitment","snapshot_sha256"} or not isinstance(v["commitment"],str) or not re.fullmatch(r"sha256:[0-9a-f]{64}",v["commitment"]) or not isinstance(v["snapshot_sha256"],str) or not re.fullmatch(r"[0-9a-f]{64}",v["snapshot_sha256"]) for v in pins.values()):
+                    raise ConfigError("Exact commitment and snapshot SHA-256 pins for all five bridges are required")
         cfg = _merge(cfg,overlay)
     if cfg.get("schema") != "levelupdiag.config.v2":
         raise ConfigError("Unsupported config schema")

@@ -4,7 +4,7 @@ import sys
 import tempfile
 from contextlib import ExitStack
 
-from ._mk_common import scratch_directory, python_env, isolated_app_env, mkcfg
+from ._app_common import scratch_directory, python_env, isolated_app_env, appcfg
 from ._kl_common import test_env, junit_counts, test_outcome, pytest_success_summary
 from pathlib import Path
 from levelupdiag_core.commands import normalize_command, run_command
@@ -12,8 +12,8 @@ from levelupdiag_core.commands import normalize_command, run_command
 
 def run(cfg, report):
     validators = [v for v in cfg.get("validators", []) if v.get("enabled", True)
-                  and (not v.get("unified_only") or mkcfg(cfg).get("require_unified_episode"))
-                  and (not v.get("studio_only") or mkcfg(cfg).get("require_studio"))]
+                  and (not v.get("unified_only") or appcfg(cfg).get("require_unified_episode"))
+                  and (not v.get("studio_only") or appcfg(cfg).get("require_studio"))]
     if not validators:
         report.add("validators.declared.present", "PASS", "validation", "No validators are declared; the neutral frame correctly executed no guessed target command.", recommendation="Declare real public validators only if deeper target validation is required.")
         return
@@ -42,14 +42,14 @@ def run(cfg, report):
             for key, value in (v.get("env") or {}).items():
                 env[str(key)] = str(value)
             with ExitStack() as stack:
-                if vid == "medikristal-pytest":
+                if vid == "klinik-pytest":
                     scratch = Path(stack.enter_context(scratch_directory(target,"levelupdiag-klinik-tests-")))
                     # These values take precedence over an operator's inherited runtime settings.
                     env = test_env(cfg,scratch) if cfg.get("klinik") else isolated_app_env(target,scratch)
                     xml=scratch/"application-junit.xml"
                     command=[*command,"--junitxml="+str(xml),"--basetemp="+str(scratch/"pytest-temp")]
                 result=run_command(command,cwd=cwd,timeout_seconds=timeout,capture_limit_kb=limit,env=env,redact_output=cfg.get("redaction",{}).get("enabled",True))
-                if vid=="medikristal-pytest":
+                if vid=="klinik-pytest":
                     if xml.is_file():
                         result["junit_counts"]=junit_counts(xml)
                     else:
@@ -61,13 +61,13 @@ def run(cfg, report):
             verdict="INFRA_ERROR"
         elif result["exit_code"]==0:
             verdict="PASS"
-            if vid=="medikristal-pytest":
+            if vid=="klinik-pytest":
                 counts=result.get("junit_counts")
                 result["pytest_summary"]=pytest_success_summary(result.get("stdout_tail",""))
-                verdict=test_outcome(counts,mkcfg(cfg)["expected_tests"],result.get("stdout_tail","")) if counts else "BLOCKED"
+                verdict=test_outcome(counts,appcfg(cfg)["expected_tests"],result.get("stdout_tail","")) if counts else "BLOCKED"
                 if "WinError 32" in result.get("stderr_tail","") or "WinError 32" in result.get("stdout_tail",""):
                     report.add("klinik.tests.cleanup","WARN","validation","Windows temporary SQLite handle was still open at process exit; correct product test teardown.")
-        elif vid=="medikristal-pytest" and "No module named pytest" in result["stderr_tail"]:
+        elif vid=="klinik-pytest" and "No module named pytest" in result["stderr_tail"]:
             verdict="BLOCKED"
         else:
             verdict="FAIL" if required else "WARN"

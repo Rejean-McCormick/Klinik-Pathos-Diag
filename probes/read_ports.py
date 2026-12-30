@@ -3,13 +3,13 @@ import json,os,sys
 from pathlib import Path
 
 def main():
-    if not __debug__ or not os.environ.get("MEDIKRISTAL_DATABASE_URL","").startswith("sqlite+pysqlite:///"):return 1
+    if not __debug__ or not os.environ.get("KLINIK_DATABASE_URL","").startswith("sqlite+pysqlite:///"):return 1
     sys.path.insert(0,str(Path(sys.argv[1])/"backend"))
     try:
         from fastapi.testclient import TestClient
-        from medikristal.app import app
-        from medikristal.db import engine
-        from medikristal.pathos_workshop import FEATURES
+        from klinik.app import app
+        from klinik.db import engine
+        from klinik.pathos_workshop import FEATURES
     except ModuleNotFoundError as exc:
         print(json.dumps({"missing_module":exc.name}));return 3
     headers={"Authorization":"Bearer test-all"}
